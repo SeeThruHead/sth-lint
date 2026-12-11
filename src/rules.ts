@@ -8,6 +8,7 @@ import { noComments } from "./rules/no-comments.ts"
 import { noFailNew } from "./rules/no-fail-new.ts"
 import { noGenWrapper } from "./rules/no-gen-wrapper.ts"
 import { noGetOrThrow } from "./rules/no-get-or-throw.ts"
+import { noInGuard } from "./rules/no-in-guard.ts"
 import { noLet } from "./rules/no-let.ts"
 import { noLoops } from "./rules/no-loops.ts"
 import { noMultilineLogical } from "./rules/no-multiline-logical.ts"
@@ -29,7 +30,8 @@ export const general: ReadonlyArray<Rule> = [
   noNestedIf,
   noMultilineLogical,
   noCasts,
-  noAccumulatorSpread
+  noAccumulatorSpread,
+  noInGuard
 ]
 
 export const effect: ReadonlyArray<Rule> = [

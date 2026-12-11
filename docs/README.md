@@ -14,6 +14,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-multiline-logical](rules/no-multiline-logical.md) | No && or || chain that spans several lines (?? is fine). |
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |
 | [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback spreads its accumulator into a new object or array. |
+| [sth/no-in-guard](rules/no-in-guard.md) | No `in` operator as a type guard (`"port" in address`), outside a Schema or Predicate definition. |
 
 ## Effect
 

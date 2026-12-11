@@ -15,6 +15,7 @@
     "sth/no-multiline-logical": "error",
     "sth/no-casts": "error",
     "sth/no-accumulator-spread": "error",
+    "sth/no-in-guard": "error",
     "sth/deterministic": "error",
     "sth/run-at-entry-only": "error",
     "sth/no-gen-wrapper": "error",

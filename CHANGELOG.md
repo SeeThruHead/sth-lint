@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+New rule in the preset: `no-in-guard` (no `"field" in value` to narrow a value, outside a type guard or a Schema/Predicate call). Expect findings where code narrows unions with `in`.
+
 ## 0.2.0
 
 Kit: a rule's `report` takes an optional location (`report(node, found, { start, end })`) for findings that span lines rather than one node, such as a repeated block of code. No rule changes.

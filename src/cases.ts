@@ -268,6 +268,27 @@ export const cases: Readonly<Record<string, Cases>> = {
       }
     ]
   },
+  "no-in-guard": {
+    valid: [
+      {
+        code: "const port = Match.tagsExhaustive({ Tcp: (address) => address.port, Unix: () => Option.none() })(address)",
+        example: true
+      },
+      { code: "const isServer = (u: unknown): u is Server => Predicate.isObject(u) && 'port' in u" },
+      { code: "const Port = Schema.declare((u) => typeof u === 'object' && u !== null && 'port' in u)" },
+      { code: "const has = Predicate.hasProperty(u, 'port')" },
+      { code: "for (const key in record) use(key)" }
+    ],
+    invalid: [
+      {
+        code: "const port = 'port' in server.address ? server.address.port : 0",
+        errors: 1,
+        example: true
+      },
+      { code: "if ('error' in result) fail(result.error)", errors: 1 },
+      { code: "const check = (u: unknown) => 'id' in u", errors: 1 }
+    ]
+  },
   "no-get-or-throw": {
     valid: [
       {
