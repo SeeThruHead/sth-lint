@@ -1,0 +1,58 @@
+{
+  "name": "@sth/lint",
+  "version": "0.1.0",
+  "description": "Shared oxlint rules for functional, Effect v4 TypeScript, with messages that say why each rule exists and how to fix the code.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitea.sthloc.vip/sth/sth-lint.git"
+  },
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "oxlintrc.preset.json",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/plugin.ts",
+      "default": "./dist/plugin.js"
+    },
+    "./kit": {
+      "types": "./src/kit.ts",
+      "default": "./dist/kit.js"
+    },
+    "./oxlintrc.json": "./oxlintrc.preset.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prepare": "[ -e .git ] || exit 0; lefthook install",
+    "build": "bun build src/plugin.ts src/kit.ts --outdir dist --target node --format esm --external effect",
+    "docs": "bun tools/docs.ts",
+    "typecheck": "effect-tsgo tsrs -p tsconfig.json",
+    "lint": "bun run build && oxlint -c oxlintrc.json .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run && bun --bun vitest run --config vitest.bun.config.ts",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "prepack": "bun run build"
+  },
+  "devDependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@effect/tsgo": "0.67.7",
+    "@effect/vitest": "4.2.0",
+    "@types/bun": "1.4.3",
+    "@vitest/coverage-istanbul": "5.0.5",
+    "effect": "4.2.0",
+    "lefthook": "2.2.2",
+    "oxfmt": "0.73.0",
+    "oxlint": "1.91.0",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "peerDependencies": {
+    "effect": "^4.1.0"
+  }
+}

@@ -1,0 +1,320 @@
+export type RuleOptions = Readonly<Record<string, ReadonlyArray<string>>>
+
+export type Case = {
+  readonly code: string
+  readonly filename?: string
+  readonly options?: RuleOptions
+  readonly example?: true
+}
+
+export type Invalid = Case & { readonly errors: number }
+
+export type Cases = { readonly valid: ReadonlyArray<Case>; readonly invalid: ReadonlyArray<Invalid> }
+
+export const cases: Readonly<Record<string, Cases>> = {
+  "no-loops": {
+    valid: [
+      { code: "const prices = items.map((item) => item.price)", example: true },
+      { code: "const saved = Effect.forEach(items, save)" }
+    ],
+    invalid: [
+      {
+        code: "const prices = []\nfor (const item of items) prices.push(item.price)",
+        errors: 1,
+        example: true
+      },
+      { code: "for (let i = 0; i < 3; i++) run(i)", errors: 1 },
+      { code: "for (const key in record) use(key)", errors: 1 },
+      { code: "while (ready()) step()", errors: 1 },
+      { code: "do { step() } while (ready())", errors: 1 }
+    ]
+  },
+  "no-let": {
+    valid: [{ code: "const total = items.reduce((sum, item) => sum + item.price, 0)", example: true }],
+    invalid: [
+      { code: "let total = 0\nitems.forEach((item) => { total += item.price })", errors: 1, example: true },
+      { code: "var count = 1", errors: 1 },
+      { code: "let [first] = list", errors: 1 }
+    ]
+  },
+  "no-mutation": {
+    valid: [
+      { code: "const next = [...items, item]\nconst sorted = items.toSorted(compare)", example: true },
+      { code: "const merged = Object.assign({}, defaults, overrides)" },
+      { code: "const set = HashSet.add(set0, 1)" },
+      { code: "await page.getByRole('textbox').fill('hello')" },
+      { code: "const negated = !ready" },
+      { code: "const flipped = Chunk.reverse(chunk)" },
+      { code: "total = 1" },
+      { code: "const next = list.concat(item)" },
+      { code: "const last = items[key]" }
+    ],
+    invalid: [
+      { code: "items.push(item)\nitems.sort(compare)", errors: 2, example: true },
+      { code: "const zeros = Array.from({ length: 3 }).fill(0)", errors: 1 },
+      { code: "slots.fill(0)", errors: 1 },
+      { code: "make().reverse()", errors: 1 },
+      { code: "items['push'](item)", errors: 1 },
+      { code: "user.name = 'Ada'", errors: 1 },
+      { code: "count++", errors: 1 },
+      { code: "delete record.key", errors: 1 },
+      { code: "Object.assign(target, patch)", errors: 1 }
+    ]
+  },
+  "no-comments": {
+    valid: [
+      { code: "const retryAfterRateLimit = 3", example: true },
+      { code: "// oxlint-disable-next-line no-console\nconsole.log(1)" },
+      { code: "// @ts-expect-error the test passes a wrong type on purpose\nf(1)" },
+      { code: '/// <reference types="vite/client" />\nconst a = 1' }
+    ],
+    invalid: [
+      { code: "// retry three times because the API rate-limits\nconst retries = 3", errors: 1, example: true },
+      { code: "/** The user's id. */\nconst id = 1", errors: 1 }
+    ]
+  },
+  "no-nested-if": {
+    valid: [
+      { code: "function f(user) {\n  if (!user) return\n  if (!user.active) return\n  greet(user)\n}", example: true },
+      { code: "if (a) one()\nelse if (b) two()\nelse three()" },
+      { code: "if (a) { const g = () => { if (b) return 1; return 2 } }" }
+    ],
+    invalid: [{ code: "if (user) {\n  if (user.active) greet(user)\n}", errors: 1, example: true }]
+  },
+  "no-multiline-logical": {
+    valid: [
+      {
+        code: "const canShip = (order) => {\n  if (!order.paid) return false\n  return order.items.length > 0\n}",
+        example: true
+      },
+      { code: "const ok = a && b || c" },
+      { code: "const name =\n  first ??\n  fallback" }
+    ],
+    invalid: [{ code: "if (\n  order.paid &&\n  order.items.length > 0\n) ship(order)", errors: 1, example: true }]
+  },
+  "no-casts": {
+    valid: [
+      { code: "const order = Schema.decodeUnknownEffect(Order)(body)", example: true },
+      { code: "const modes = ['a', 'b'] as const" }
+    ],
+    invalid: [
+      { code: "const order = body as Order", errors: 1, example: true },
+      { code: "const order = <Order>body", filename: "file.ts", errors: 1 }
+    ]
+  },
+  "no-accumulator-spread": {
+    valid: [
+      { code: "const byId = Object.fromEntries(items.map((item) => [item.id, item]))", example: true },
+      { code: "const total = items.reduce((sum, item) => sum + item.price, 0)" },
+      { code: "const parts = items.reduce((acc, item) => { return [...other, item] }, [])" },
+      { code: "const last = items.reduce((acc, item) => { use(acc) }, 0)" },
+      { code: "const merged = items.reduce(merge, {})" },
+      { code: "const merged = items.reduce(({ a }, item) => ({ a, item }), {})" },
+      { code: "const merged = items.reduce((acc, item) => acc.concat(item), [])" },
+      { code: "const merged = items.reduce()" },
+      { code: "const keys = items.map((acc) => ({ ...acc }))" }
+    ],
+    invalid: [
+      {
+        code: "const byId = items.reduce((acc, item) => ({ ...acc, [item.id]: item }), {})",
+        errors: 1,
+        example: true
+      },
+      { code: "const all = lists.reduce((acc, list) => { return [...acc, ...list] }, [])", errors: 1 }
+    ]
+  },
+  deterministic: {
+    valid: [
+      { code: "const stamp = Effect.map(DateTime.now, DateTime.formatIso)", example: true },
+      { code: "const seen = new Map()" },
+      { code: "const n = Math.max(a, b)" }
+    ],
+    invalid: [
+      { code: "const now = new Date()", errors: 1, example: true },
+      { code: "const started = Date.now()", errors: 1 },
+      { code: "const roll = Math.random()", errors: 1 },
+      { code: "const id = crypto.randomUUID()", errors: 1 }
+    ]
+  },
+  "run-at-entry-only": {
+    valid: [
+      { code: "BunRuntime.runMain(main)", filename: "/repo/src/main.ts", example: true },
+      { code: "Effect.runPromise(program)", filename: "/repo/tools/seed.ts" },
+      { code: "Effect.runFork(program)", filename: "/repo/src/daemon.ts", options: { entries: ["src/daemon.ts"] } },
+      { code: "const program = Effect.map(load, render)", filename: "/repo/src/feature.ts" },
+      { code: "job.runNow()", filename: "/repo/src/feature.ts" },
+      { code: "Effect[method](program)", filename: "/repo/src/feature.ts" }
+    ],
+    invalid: [
+      {
+        code: "const user = await Effect.runPromise(loadUser(id))",
+        filename: "/repo/src/users/Users.ts",
+        errors: 1,
+        example: true
+      },
+      {
+        code: "NodeRuntime.runMain(main)",
+        filename: "/repo/src/main.ts",
+        options: { entries: ["bin/*.ts"] },
+        errors: 1
+      }
+    ]
+  },
+  "no-gen-wrapper": {
+    valid: [
+      { code: "const load = Effect.fn('Users.load')(function* (id) { return yield* find(id) })", example: true },
+      { code: "const layer = Layer.effect(Users, Effect.gen(function* () { return {} }))" },
+      { code: "it.effect('loads', () => Effect.gen(function* () { yield* load }))" },
+      { code: "const load = (id) => { log(id); return Effect.gen(function* () { return id }) }" },
+      { code: "export default () => Effect.gen(function* () { return 1 })" },
+      { code: "const load = (id) => find(id).pipe(Effect.orDie)" },
+      { code: "const load = (id) => find(id)" },
+      { code: "const load = (id) => { Effect.gen(function* () { return id }) }" },
+      { code: "const steps = { *run() { yield 1 } }" }
+    ],
+    invalid: [
+      { code: "const load = (id) => Effect.gen(function* () { return yield* find(id) })", errors: 1, example: true },
+      { code: "function load(id) { return Effect.gen(function* () { return id }) }", errors: 1 },
+      { code: "const load = (id) => Effect.gen(function* () { return id }).pipe(Effect.orDie)", errors: 1 },
+      { code: "const users = { load: (id) => Effect.gen(function* () { return id }) }", errors: 1 }
+    ]
+  },
+  "no-tag-compare": {
+    valid: [
+      {
+        code: "const label = Match.tagsExhaustive({ Running: () => 'on', Stopped: () => 'off' })(state)",
+        example: true
+      },
+      { code: "expect(error._tag).toBe('NotFound')" },
+      { code: "const running = Option.isSome(found)" },
+      { code: "const same = a === b" },
+      { code: "const before = a._tag < b" },
+      { code: "switch (state.kind) { case 'on': break }" }
+    ],
+    invalid: [
+      { code: "const label = state._tag === 'Running' ? 'on' : 'off'", errors: 1, example: true },
+      { code: "if ('Stopped' !== state._tag) stop()", errors: 1 },
+      { code: "switch (state._tag) { case 'Running': break }", errors: 1 }
+    ]
+  },
+  "no-tag-literal": {
+    valid: [
+      { code: "const state = State.Running({ since })", example: true },
+      { code: "const tag = state._tag" },
+      { code: "const read = ({ _tag }) => _tag" },
+      { code: "type Point = { readonly x: number }\nconst p = { x: 1 }" }
+    ],
+    invalid: [
+      { code: "const state = { _tag: 'Running', since }", errors: 1, example: true },
+      { code: "type State = { readonly _tag: 'Running' } | { readonly _tag: 'Stopped' }", errors: 2 },
+      { code: "const state = { '_tag': 'Running' }", errors: 1 }
+    ]
+  },
+  "unknown-at-edge": {
+    valid: [
+      { code: "const total = (order: Order): number => order.items.length", example: true },
+      { code: "const isUser = (value: unknown): value is User => Predicate.hasProperty(value, 'id')" },
+      { code: "try { run() } catch (error: unknown) { report(error) }" },
+      { code: "const f = <A extends unknown>(a: A) => a" },
+      { code: "Effect.tryPromise({ try: () => load(), catch: (cause: unknown) => new Failed({ cause }) })" },
+      {
+        code: "export const parse = (body: unknown) => decode(body)",
+        filename: "/repo/src/http/Routes.ts",
+        options: { edges: ["src/http/**"] }
+      }
+    ],
+    invalid: [
+      { code: "const total = (order: unknown): number => count(order)", errors: 1, example: true },
+      { code: "type Event = { readonly payload: Record<string, unknown> }", errors: 1 },
+      { code: "const load = (): unknown => read()", errors: 1 }
+    ]
+  },
+  "try-promise": {
+    valid: [
+      {
+        code: "const page = Effect.tryPromise({ try: () => fetch(url), catch: (cause) => new FetchFailed({ cause }) })",
+        example: true
+      }
+    ],
+    invalid: [{ code: "const page = Effect.promise(() => fetch(url))", errors: 1, example: true }]
+  },
+  "config-decoded-once": {
+    valid: [
+      { code: "const AppConfigLive = Layer.succeed(AppConfig, config)", example: true },
+      { code: "const layer = Layer.sync(Clock, () => makeClock())" }
+    ],
+    invalid: [
+      {
+        code: "const AppConfigLive = Layer.sync(AppConfig, () => Schema.decodeUnknownSync(Env)(process.env))",
+        errors: 1,
+        example: true
+      }
+    ]
+  },
+  "no-fail-new": {
+    valid: [
+      {
+        code: "const find = Effect.fn('Users.find')(function* (id) {\n  return yield* new NotFound({ id })\n})",
+        example: true
+      },
+      { code: "const recover = Effect.catchTag('A', () => Effect.fail(new B()))" },
+      { code: "const find = Effect.fn('Users.find')(function* (id) {\n  return yield* Effect.fail(reason)\n})" }
+    ],
+    invalid: [
+      {
+        code: "const find = Effect.fn('Users.find')(function* (id) {\n  return yield* Effect.fail(new NotFound({ id }))\n})",
+        errors: 1,
+        example: true
+      }
+    ]
+  },
+  "no-get-or-throw": {
+    valid: [
+      {
+        code: "const name = Option.match(found, { onNone: () => 'guest', onSome: (user) => user.name })",
+        example: true
+      },
+      { code: "const name = Option.getOrElse(found, () => 'guest')" }
+    ],
+    invalid: [
+      { code: "const user = Option.getOrThrow(found)", errors: 1, example: true },
+      { code: "const user = load().getOrThrow()", errors: 1 },
+      { code: "const value = Result.getOrThrowWith(result, toError)", errors: 1 }
+    ]
+  },
+  "no-cached-failure": {
+    valid: [{ code: "const keys = Effect.cachedWithTTL(loadKeys, '10 minutes')", example: true }],
+    invalid: [{ code: "const keys = Effect.cached(loadKeys)", errors: 1, example: true }]
+  },
+  "no-unstable-import": {
+    valid: [{ code: "import { HttpRouter } from 'effect/http'", example: true }],
+    invalid: [
+      { code: "import { HttpRouter } from 'effect/unstable/http'", errors: 1, example: true },
+      { code: "export * from '@effect/platform/unstable'", errors: 1 },
+      { code: "const m = await import('effect/unstable/cli')", errors: 1 }
+    ]
+  },
+  "transports-from-contract": {
+    valid: [
+      { code: "export const Rename = Action.command('Rename', { payload: RenameInput })", example: true },
+      { code: "const group = RpcGroup.make(...procedures)", filename: "/repo/src/framework/Action.ts" },
+      {
+        code: "const api = HttpApi.make('api')",
+        filename: "/repo/src/contract/Contract.ts",
+        options: { owners: ["src/contract/Contract.ts"] }
+      },
+      { code: "const tool = factory().make('x')", filename: "/repo/src/features/tools.ts" },
+      { code: "const handler = Rpc.handler", filename: "/repo/src/features/tools.ts" }
+    ],
+    invalid: [
+      {
+        code: "const Rename = Rpc.make('Rename', { payload: RenameInput })",
+        filename: "/repo/src/features/rename.ts",
+        errors: 1,
+        example: true
+      },
+      { code: "const tool = Tool.make('rename')", filename: "/repo/src/features/tools.ts", errors: 1 },
+      { code: "const api = HttpApiGroup.make('users')", filename: "/repo/src/users.ts", errors: 1 }
+    ]
+  }
+}

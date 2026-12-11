@@ -1,0 +1,42 @@
+{
+  "$schema": "../../oxlint/configuration_schema.json",
+  "jsPlugins": ["@sth/lint"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "no-nested-ternary": "error",
+    "no-param-reassign": "error",
+    "sth/no-loops": "error",
+    "sth/no-let": "error",
+    "sth/no-mutation": "error",
+    "sth/no-comments": "error",
+    "sth/no-nested-if": "error",
+    "sth/no-multiline-logical": "error",
+    "sth/no-casts": "error",
+    "sth/no-accumulator-spread": "error",
+    "sth/deterministic": "error",
+    "sth/run-at-entry-only": "error",
+    "sth/no-gen-wrapper": "error",
+    "sth/no-tag-compare": "error",
+    "sth/no-tag-literal": "error",
+    "sth/unknown-at-edge": "error",
+    "sth/try-promise": "error",
+    "sth/config-decoded-once": "error",
+    "sth/no-fail-new": "error",
+    "sth/no-get-or-throw": "error",
+    "sth/no-cached-failure": "error",
+    "sth/no-unstable-import": "error",
+    "sth/transports-from-contract": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/tests/**", "**/e2e/**"],
+      "rules": {
+        "sth/unknown-at-edge": "off",
+        "sth/no-get-or-throw": "off",
+        "sth/no-tag-literal": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+import { Predicate } from "effect"
+
+export type Position = { readonly line: number; readonly column: number }
+
+export type Loc = { readonly start: Position; readonly end: Position }
+
+export type Node = {
+  readonly type: string
+  readonly range: [number, number]
+  readonly loc: Loc
+  readonly parent?: Node | null
+}
+
+export type MemberParts = { readonly object: string; readonly property: string }
+
+export const isNode = (value: unknown): value is Node =>
+  Predicate.hasProperty(value, "type") && Predicate.isString(value.type)
+
+export const field = (node: unknown, key: string): unknown => (Predicate.hasProperty(node, key) ? node[key] : undefined)
+
+export const nodeAt = (node: unknown, key: string): Node | undefined => {
+  const value = field(node, key)
+
+  return isNode(value) ? value : undefined
+}
+
+export const nodesAt = (node: unknown, key: string): ReadonlyArray<Node> => {
+  const value = field(node, key)
+
+  return Array.isArray(value) ? value.filter(isNode) : []
+}
+
+export const stringAt = (node: unknown, key: string): string | undefined => {
+  const value = field(node, key)
+
+  return Predicate.isString(value) ? value : undefined
+}
+
+export const textAt = (node: unknown, key: string): string => stringAt(node, key) ?? ""
+
+export const typeOf = (node: unknown): string => textAt(node, "type")
+
+export const nameOf = (node: unknown): string | undefined => stringAt(node, "name")
+
+export const keyName = (node: unknown): string | undefined => nameOf(node) ?? stringAt(node, "value")
+
+const propertyName = (member: unknown): string => {
+  const property = field(member, "property")
+  if (field(member, "computed") === true) return textAt(property, "value")
+
+  return textAt(property, "name")
+}
+
+export const memberParts = (node: unknown): MemberParts => ({
+  object: textAt(field(node, "object"), "name"),
+  property: propertyName(node)
+})
+
+export const isMember = (node: unknown, object: string, properties: ReadonlyArray<string>): boolean => {
+  if (typeOf(node) !== "MemberExpression") return false
+  const parts = memberParts(node)
+
+  return parts.object === object && properties.includes(parts.property)
+}
+
+export const isCallOf = (node: unknown, object: string, properties: ReadonlyArray<string>): boolean =>
+  typeOf(node) === "CallExpression" && isMember(field(node, "callee"), object, properties)
+
+export const functionTypes: ReadonlyArray<string> = [
+  "FunctionDeclaration",
+  "FunctionExpression",
+  "ArrowFunctionExpression"
+]
+
+export const isFunction = (node: unknown): boolean => functionTypes.includes(typeOf(node))
+
+export const ancestors = (node: Node): ReadonlyArray<Node> => {
+  const parent = node.parent
+  if (!isNode(parent)) return []
+
+  return [parent, ...ancestors(parent)]
+}
+
+export const firstArgument = (node: unknown): Node | undefined => nodesAt(node, "arguments")[0]
+
+export const isSingleLine = (node: Node): boolean => node.loc.start.line === node.loc.end.line
