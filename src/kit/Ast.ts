@@ -86,3 +86,28 @@ export const ancestors = (node: Node): ReadonlyArray<Node> => {
 export const firstArgument = (node: unknown): Node | undefined => nodesAt(node, "arguments")[0]
 
 export const isSingleLine = (node: Node): boolean => node.loc.start.line === node.loc.end.line
+
+export const isModuleName = (name: string): boolean => /^[A-Z]/.test(name)
+
+export const isArgument = (node: Node): boolean => nodesAt(node.parent, "arguments").includes(node)
+
+export const returnedExpression = (fn: unknown): Node | undefined => {
+  const body = nodeAt(fn, "body")
+
+  if (typeOf(body) !== "BlockStatement") return body
+  const statements = nodesAt(body, "body")
+
+  if (statements.length !== 1) return undefined
+
+  return typeOf(statements[0]) === "ReturnStatement" ? nodeAt(statements[0], "argument") : undefined
+}
+
+const identifierName = (node: Node): string => (typeOf(node) === "Identifier" ? textAt(node, "name") : "")
+
+export const identifierNames = (nodes: ReadonlyArray<Node>): ReadonlyArray<string> => nodes.map(identifierName)
+
+export const forwardsParams = (params: ReadonlyArray<Node>, call: unknown): boolean => {
+  const forwarded = identifierNames(nodesAt(call, "arguments"))
+
+  return forwarded.length === params.length && identifierNames(params).every((name, index) => name === forwarded[index])
+}

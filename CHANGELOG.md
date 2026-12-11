@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+Two new rules in the preset:
+
+- `no-wrapper-lambda`: a lambda passed as an argument that only forwards its parameters to a named function (`(user) => toView(user)`) is written as the function (`toView`).
+- `no-loose-helpers`: a file that defines a `Context.Service` class has no non-exported top-level functions; any other file has at most `maxLoose` (default 4).
+
+Kit: `isModuleName`, `isArgument`, `returnedExpression`, `identifierNames`, `forwardsParams` in `Ast`, and `Count` in `Options`; rule options may be numbers.
+
 ## 0.5.0
 
 New rule in the preset: `no-nested-pipe`. A pipe inside another pipe's arguments, or a `flatMap`/`andThen`/`map`/`forEach`/`tap` callback inside a pipe that pipes, flatMaps or spans lines, is reported; write it with `Effect.gen` or `Effect.fn` and named `yield*` steps.

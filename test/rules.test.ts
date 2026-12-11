@@ -9,8 +9,11 @@ const tester = new RuleTester({ languageOptions: { sourceType: "module", parserO
 const explained = (name: string): RegExp =>
   new RegExp(`^Found .+ Why: \\S.+ Fix: .+ Docs: @sth/lint/docs/rules/${name}\\.md$`)
 
-const jsonOptions = (options: RuleOptions): Record<string, Array<string>> =>
-  Object.fromEntries(Object.entries(options).map(([name, globs]) => [name, [...globs]]))
+const jsonValue = (value: ReadonlyArray<string> | number): Array<string> | number =>
+  typeof value === "number" ? value : [...value]
+
+const jsonOptions = (options: RuleOptions): Record<string, Array<string> | number> =>
+  Object.fromEntries(Object.entries(options).map(([name, value]) => [name, jsonValue(value)]))
 
 const shaped = (testCase: Case) => ({
   code: testCase.code,

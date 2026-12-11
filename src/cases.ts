@@ -1,4 +1,4 @@
-export type RuleOptions = Readonly<Record<string, ReadonlyArray<string>>>
+export type RuleOptions = Readonly<Record<string, ReadonlyArray<string> | number>>
 
 export type Case = {
   readonly code: string
@@ -340,6 +340,57 @@ export const cases: Readonly<Record<string, Cases>> = {
         errors: 1
       },
       { code: "const flat = load(id).pipe(Effect.map((row) => Effect.flatMap(row, save)))", errors: 1 }
+    ]
+  },
+  "no-loose-helpers": {
+    valid: [
+      {
+        code: "export class Pins extends Context.Service<Pins, { readonly roots: () => Effect.Effect<Roots> }>()('Pins') {}\nexport const layer = Layer.succeed(Pins, { roots: () => Pinned.roots(pins) })",
+        example: true
+      },
+      { code: "const a = () => 1\nconst b = () => 2\nfunction c() { return 3 }\nconst d = Effect.fn(function* () {})" },
+      { code: "export const a = () => 1\nexport function b() { return 2 }\nconst limit = 3\nconst c = () => 4, d = 5" },
+      {
+        code: "const a = () => 1\nconst b = () => 2\nconst c = () => 3",
+        options: { maxLoose: 3 }
+      }
+    ],
+    invalid: [
+      {
+        code: "const rootsOf = (pins: Pins) => pins.filter(isRoot)\nexport class Supervisor extends Context.Service<Supervisor, Shape>()('Supervisor') {}",
+        errors: 1,
+        example: true
+      },
+      {
+        code: "const a = () => 1\nconst b = () => 2\nfunction c() { return 3 }\nconst d = Effect.fnUntraced(function* () {})\nconst e = function () {}",
+        errors: 5
+      },
+      { code: "const a = () => 1\nconst b = () => 2", options: { maxLoose: 1 }, errors: 2 }
+    ]
+  },
+  "no-wrapper-lambda": {
+    valid: [
+      { code: "const views = Array.map(users, toView)", example: true },
+      { code: "const views = users.map((user) => user.view)" },
+      { code: "const named = users.map((user) => format(user, 'long'))" },
+      { code: "const swapped = pairs.map((a, b) => pair(b, a))" },
+      { code: "const own = users.map((user) => user.toView())" },
+      { code: "const method = users.map((user) => this.render(user))" },
+      { code: "const typed = users.map((user: User) => toView(user))" },
+      { code: "const loaded = users.map(async (user) => load(user))" },
+      { code: "const optional = users.map((user) => maybe?.(user))" },
+      { code: "const self = fns.map((f) => f(f))" },
+      { code: "const nothing = later(() => run())" },
+      { code: "const shaped = users.map(({ id }) => load(id))" },
+      { code: "const computed = users.map((user) => Views[kind](user))" },
+      { code: "const lower = users.map((user) => views.render(user))" },
+      { code: "const kept = (user) => toView(user)" },
+      { code: "const curried = users.map((user) => make()(user))" }
+    ],
+    invalid: [
+      { code: "const views = Array.map(users, (user) => toView(user))", errors: 1, example: true },
+      { code: "const names = users.pipe(Effect.map((user) => Option.some(user)))", errors: 1 },
+      { code: "const sums = pairs.map((a, b) => add(a, b))", errors: 1 }
     ]
   },
   "no-in-guard": {

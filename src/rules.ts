@@ -10,6 +10,8 @@ import { noGenWrapper } from "./rules/no-gen-wrapper.ts"
 import { noGetOrThrow } from "./rules/no-get-or-throw.ts"
 import { noInGuard } from "./rules/no-in-guard.ts"
 import { noNestedPipe } from "./rules/no-nested-pipe.ts"
+import { noWrapperLambda } from "./rules/no-wrapper-lambda.ts"
+import { noLooseHelpers } from "./rules/no-loose-helpers.ts"
 import { requireReadableSpacing } from "./rules/require-readable-spacing.ts"
 import { noLet } from "./rules/no-let.ts"
 import { noLoops } from "./rules/no-loops.ts"
@@ -34,6 +36,8 @@ export const general: ReadonlyArray<Rule> = [
   noCasts,
   noAccumulatorSpread,
   noInGuard,
+  noWrapperLambda,
+  noLooseHelpers,
   requireReadableSpacing
 ]
 

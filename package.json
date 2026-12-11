@@ -1,6 +1,6 @@
 {
   "name": "@sth/lint",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Shared oxlint rules for functional, Effect v4 TypeScript, with messages that say why each rule exists and how to fix the code.",
   "license": "MIT",
   "repository": {

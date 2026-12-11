@@ -15,6 +15,8 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |
 | [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback spreads its accumulator into a new object or array. |
 | [sth/no-in-guard](rules/no-in-guard.md) | No `in` operator as a type guard (`"port" in address`), outside a Schema or Predicate definition. |
+| [sth/no-wrapper-lambda](rules/no-wrapper-lambda.md) | A lambda that only forwards its parameters to a named function, passed as an argument (`(user) => toView(user)`), is written as the function itself (`toView`). |
+| [sth/no-loose-helpers](rules/no-loose-helpers.md) | A file that defines a `Context.Service` holds just the service: no non-exported top-level functions. Any other file keeps at most a few. |
 | [sth/require-readable-spacing](rules/require-readable-spacing.md) | A blank line separates top-level declarations, multiline bindings, control flow, returns and the statement after a block; short single-line bindings, imports and overloads stay grouped. |
 
 ## Effect

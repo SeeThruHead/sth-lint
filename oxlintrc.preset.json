@@ -16,6 +16,8 @@
     "sth/no-casts": "error",
     "sth/no-accumulator-spread": "error",
     "sth/no-in-guard": "error",
+    "sth/no-wrapper-lambda": "error",
+    "sth/no-loose-helpers": "error",
     "sth/require-readable-spacing": "error",
     "sth/deterministic": "error",
     "sth/run-at-entry-only": "error",

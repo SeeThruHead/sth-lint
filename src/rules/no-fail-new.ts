@@ -1,11 +1,7 @@
 import { ancestors, field, firstArgument, isCallOf, isFunction, type Node } from "../kit/Ast.ts"
 import { defineRule } from "../kit/Rule.ts"
 
-const insideGenerator = (node: Node): boolean =>
-  field(
-    ancestors(node).find((outer) => isFunction(outer)),
-    "generator"
-  ) === true
+const insideGenerator = (node: Node): boolean => field(ancestors(node).find(isFunction), "generator") === true
 
 export const noFailNew = defineRule({
   name: "no-fail-new",

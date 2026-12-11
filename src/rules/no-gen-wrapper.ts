@@ -1,4 +1,4 @@
-import { field, isCallOf, nodeAt, nodesAt, typeOf, type Node } from "../kit/Ast.ts"
+import { field, isCallOf, nodeAt, returnedExpression, typeOf, type Node } from "../kit/Ast.ts"
 import { defineRule } from "../kit/Rule.ts"
 
 const namingParents: ReadonlyArray<string> = [
@@ -25,22 +25,11 @@ const isPipedGen = (node: Node | undefined): boolean => {
   return isEffectGen(nodeAt(callee, "object"))
 }
 
-const returned = (fn: Node): Node | undefined => {
-  const body = nodeAt(fn, "body")
-
-  if (body?.type !== "BlockStatement") return body
-  const statements = nodesAt(body, "body")
-
-  if (statements.length !== 1) return undefined
-
-  return statements[0]?.type === "ReturnStatement" ? nodeAt(statements[0], "argument") : undefined
-}
-
 const wrapsGen = (fn: Node): boolean => {
   if (field(fn, "generator") === true) return false
 
   if (!isNamed(fn)) return false
-  const value = returned(fn)
+  const value = returnedExpression(fn)
 
   return isEffectGen(value) || isPipedGen(value)
 }

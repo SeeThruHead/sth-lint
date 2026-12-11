@@ -1,4 +1,14 @@
-import { field, firstArgument, isMember, memberParts, nodeAt, stringAt, typeOf, type Node } from "../kit/Ast.ts"
+import {
+  field,
+  firstArgument,
+  isMember,
+  isModuleName,
+  memberParts,
+  nodeAt,
+  stringAt,
+  typeOf,
+  type Node
+} from "../kit/Ast.ts"
 import { defineRule, type Reporter } from "../kit/Rule.ts"
 
 const mutatingMethods: ReadonlyArray<string> = [
@@ -21,8 +31,6 @@ const freshValueTypes: ReadonlyArray<string> = [
 ]
 
 const locatorMethods = /^(getBy[A-Z]\w*|locator|first|last|nth|filter)$/
-
-const isModuleName = (name: string): boolean => /^[A-Z]/.test(name)
 
 const isLocator = (node: Node | undefined): boolean => {
   if (typeOf(node) !== "CallExpression") return false
