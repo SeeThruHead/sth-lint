@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- `no-tag-compare` also catches optional-chain reads (`x?._tag === "Y"`, `switch (x?._tag)`). Expect new findings.
+- `no-tag-literal` no longer reports a `_tag` field in a generic constraint (`<T extends { readonly _tag: string }>`), which describes any tagged value rather than building one.
+
 ## 0.6.0
 
 Two new rules in the preset:

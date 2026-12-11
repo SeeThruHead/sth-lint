@@ -1,7 +1,9 @@
-import { field, keyName, typeOf, type Node } from "../kit/Ast.ts"
+import { ancestors, field, keyName, typeOf, type Node } from "../kit/Ast.ts"
 import { defineRule } from "../kit/Rule.ts"
 
 const keyIsTag = (node: Node): boolean => keyName(field(node, "key")) === "_tag"
+
+const isTypeParameter = (node: Node): boolean => typeOf(node) === "TSTypeParameter"
 
 const isObjectLiteralProperty = (node: Node): boolean => typeOf(node.parent) === "ObjectExpression"
 
@@ -23,6 +25,8 @@ export const noTagLiteral = defineRule({
     },
     TSPropertySignature: (node) => {
       if (!keyIsTag(node)) return
+
+      if (ancestors(node).some(isTypeParameter)) return
 
       report(node, "Found a type written with a `_tag` field.")
     }

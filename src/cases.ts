@@ -194,7 +194,9 @@ export const cases: Readonly<Record<string, Cases>> = {
     invalid: [
       { code: "const label = state._tag === 'Running' ? 'on' : 'off'", errors: 1, example: true },
       { code: "if ('Stopped' !== state._tag) stop()", errors: 1 },
-      { code: "switch (state._tag) { case 'Running': break }", errors: 1 }
+      { code: "switch (state._tag) { case 'Running': break }", errors: 1 },
+      { code: "const running = state?._tag === 'Running'", errors: 1 },
+      { code: "switch (state?._tag) { case 'Running': break }", errors: 1 }
     ]
   },
   "no-tag-literal": {
@@ -202,7 +204,8 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const state = State.Running({ since })", example: true },
       { code: "const tag = state._tag" },
       { code: "const read = ({ _tag }) => _tag" },
-      { code: "type Point = { readonly x: number }\nconst p = { x: 1 }" }
+      { code: "type Point = { readonly x: number }\nconst p = { x: 1 }" },
+      { code: "const tagOf = <T extends { readonly _tag: string }>(value: T): T['_tag'] => value._tag" }
     ],
     invalid: [
       { code: "const state = { _tag: 'Running', since }", errors: 1, example: true },

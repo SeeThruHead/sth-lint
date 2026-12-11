@@ -3,8 +3,11 @@ import { defineRule } from "../kit/Rule.ts"
 
 const comparisons: ReadonlyArray<string> = ["===", "!==", "==", "!="]
 
+const unchained = (node: Node | undefined): Node | undefined =>
+  typeOf(node) === "ChainExpression" ? nodeAt(node, "expression") : node
+
 const isTagRead = (node: Node | undefined): boolean =>
-  typeOf(node) === "MemberExpression" && memberParts(node).property === "_tag"
+  typeOf(unchained(node)) === "MemberExpression" && memberParts(unchained(node)).property === "_tag"
 
 export const noTagCompare = defineRule({
   name: "no-tag-compare",

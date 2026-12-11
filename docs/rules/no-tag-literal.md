@@ -43,6 +43,9 @@ const read = ({ _tag }) => _tag
 type Point = { readonly x: number }
 const p = { x: 1 }
 ```
+```ts
+const tagOf = <T extends { readonly _tag: string }>(value: T): T['_tag'] => value._tag
+```
 
 ## Where the rule comes from
 

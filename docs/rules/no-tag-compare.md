@@ -30,6 +30,12 @@ if ('Stopped' !== state._tag) stop()
 ```ts
 switch (state._tag) { case 'Running': break }
 ```
+```ts
+const running = state?._tag === 'Running'
+```
+```ts
+switch (state?._tag) { case 'Running': break }
+```
 
 ## More cases that pass
 
