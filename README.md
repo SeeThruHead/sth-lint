@@ -85,7 +85,7 @@ const onlyProcSpawns = defineRule({
 export default definePlugin("house", [onlyProcSpawns])
 ```
 
-`report(node, found)` reports at a node; pass a third argument `{ start, end }` to report a span of lines instead. `docsRoot` is where the rule's page lives (the `Docs:` part of the message); leave it out only for rules in this package. `defineRuleWithOptions` takes an `options` Schema for rules with settings (the kit's `Globs(defaults)` is the usual one).
+`report(node, found)` reports at a node; `reportAt({ node, found, loc })` reports a span of lines instead. `docsRoot` is where the rule's page lives (the `Docs:` part of the message); leave it out only for rules in this package. `defineRuleWithOptions` takes an `options` Schema for rules with settings (the kit's `Globs(defaults)`, `Strings(defaults)` and `Count(fallback)`). `isCallOf(node, { object: "Effect", properties: ["fail"] })` and `isMember` match a call or member by module and name.
 
 ## Updating
 

@@ -10,7 +10,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-let](rules/no-let.md) | Declare with const; no let or var. |
 | [sth/no-mutation](rules/no-mutation.md) | No in-place changes: no mutating array methods, property assignment, ++/--, delete or Object.assign onto an existing object. |
 | [sth/no-comments](rules/no-comments.md) | No code comments (tool directives such as oxlint-disable and @ts-expect-error are allowed). |
-| [sth/no-nested-if](rules/no-nested-if.md) | No if inside another if in the same function (else-if chains are fine). |
+| [sth/no-nested-if](rules/no-nested-if.md) | No if inside another if in the same function (else-if chains are no-else-if-chain's job). |
 | [sth/no-multiline-logical](rules/no-multiline-logical.md) | No && or || chain that spans several lines (?? is fine). |
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |
 | [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback spreads its accumulator into a new object or array. |
@@ -18,6 +18,12 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-wrapper-lambda](rules/no-wrapper-lambda.md) | A lambda that only forwards its parameters to a named function, passed as an argument (`(user) => toView(user)`), is written as the function itself (`toView`). |
 | [sth/no-loose-helpers](rules/no-loose-helpers.md) | A file that defines a `Context.Service` holds just the service: no non-exported top-level functions. Any other file keeps at most a few. |
 | [sth/require-readable-spacing](rules/require-readable-spacing.md) | A blank line separates top-level declarations, multiline bindings, control flow, returns and the statement after a block; short single-line bindings, imports and overloads stay grouped. |
+| [sth/no-non-null-assertion](rules/no-non-null-assertion.md) | No non-null assertions (`x!`, `specs[name]!`). |
+| [sth/no-else-after-return](rules/no-else-after-return.md) | No `else` after an `if` branch that returns or throws. |
+| [sth/no-else-if-chain](rules/no-else-if-chain.md) | No `else if` chains. |
+| [sth/no-mixed-logical-ternary](rules/no-mixed-logical-ternary.md) | No `&&`/`||`/`??` inside a ternary, and no `&&` mixed with `||` or `??` in one expression. |
+| [sth/max-positional-params](rules/max-positional-params.md) | At most two positional parameters, and never two of the same type; past that a function takes one named object. |
+| [sth/no-vague-names](rules/no-vague-names.md) | No names that say a value's role instead of what it means (`data`, `result`, `local`, `here`, `common`). |
 
 ## Effect
 

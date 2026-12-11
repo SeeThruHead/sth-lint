@@ -13,7 +13,7 @@ export const noFailNew = defineRule({
   },
   create: ({ report }) => ({
     CallExpression: (node) => {
-      if (!isCallOf(node, "Effect", ["fail"])) return
+      if (!isCallOf(node, { object: "Effect", properties: ["fail"] })) return
 
       if (firstArgument(node)?.type !== "NewExpression") return
 

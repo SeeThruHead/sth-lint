@@ -8,11 +8,11 @@ const defaultMaxLoose = 4
 const isServiceClass = (statement: Node): boolean => {
   const declaration = typeOf(statement) === "ExportNamedDeclaration" ? nodeAt(statement, "declaration") : statement
 
-  return isCallOf(nodeAt(nodeAt(declaration, "superClass"), "callee"), "Context", ["Service"])
+  return isCallOf(nodeAt(nodeAt(declaration, "superClass"), "callee"), { object: "Context", properties: ["Service"] })
 }
 
 const isFunctionValue = (init: Node | undefined): boolean =>
-  isFunction(init) || isCallOf(init, "Effect", ["fn", "fnUntraced"])
+  isFunction(init) || isCallOf(init, { object: "Effect", properties: ["fn", "fnUntraced"] })
 
 const looseFunctionName = (statement: Node): ReadonlyArray<string> => {
   if (typeOf(statement) === "FunctionDeclaration") return [textAt(nodeAt(statement, "id"), "name")]

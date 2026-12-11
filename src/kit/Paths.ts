@@ -12,7 +12,9 @@ const tokenPattern = (token: string): string => {
   return `\\${token}`
 }
 
-const anchored = (glob: string): string => (glob.startsWith("/") || glob.startsWith("**/") ? glob : `**/${glob}`)
+const isAnchored = (glob: string): boolean => glob.startsWith("/") || glob.startsWith("**/")
+
+const anchored = (glob: string): string => (isAnchored(glob) ? glob : `**/${glob}`)
 
 export const globPattern = (glob: string): RegExp => new RegExp(`^${anchored(glob).replace(globToken, tokenPattern)}$`)
 

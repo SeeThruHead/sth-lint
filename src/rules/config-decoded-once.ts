@@ -13,7 +13,7 @@ export const configDecodedOnce = defineRule({
   },
   create: ({ report, context }) => ({
     CallExpression: (node) => {
-      if (!isCallOf(node, "Layer", ["sync"])) return
+      if (!isCallOf(node, { object: "Layer", properties: ["sync"] })) return
 
       if (!syncDecode.test(context.sourceCode.getText(node))) return
 

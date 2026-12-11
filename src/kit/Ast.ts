@@ -57,15 +57,17 @@ export const memberParts = (node: unknown): MemberParts => ({
   property: propertyName(node)
 })
 
-export const isMember = (node: unknown, object: string, properties: ReadonlyArray<string>): boolean => {
+export type Members = { readonly object: string; readonly properties: ReadonlyArray<string> }
+
+export const isMember = (node: unknown, members: Members): boolean => {
   if (typeOf(node) !== "MemberExpression") return false
   const parts = memberParts(node)
 
-  return parts.object === object && properties.includes(parts.property)
+  return parts.object === members.object && members.properties.includes(parts.property)
 }
 
-export const isCallOf = (node: unknown, object: string, properties: ReadonlyArray<string>): boolean =>
-  typeOf(node) === "CallExpression" && isMember(field(node, "callee"), object, properties)
+export const isCallOf = (node: unknown, members: Members): boolean =>
+  typeOf(node) === "CallExpression" && isMember(field(node, "callee"), members)
 
 export const functionTypes: ReadonlyArray<string> = [
   "FunctionDeclaration",

@@ -17,13 +17,15 @@ Sources: `CLAUDE.md` is Shane's global agent policy, `effect.md` his Effect rule
 | no-casts                                  | house (30 repos)            | shipped 0.1.0                                                   |
 | no-accumulator-spread                     | house:sth-retro, anti-slop  | shipped 0.1.0                                                   |
 | no-in-guard                               | Shane (forkyard Waker bug)  | shipped 0.3.0                                                   |
-| require-readable-spacing (autofix)        | Shane, effect.md, anti-slop | next                                                            |
-| no-non-null-assertion                     | CLAUDE.md                   | next                                                            |
-| max-positional-params                     | CLAUDE.md                   | next                                                            |
-| no-mixed-logical-ternary                  | CLAUDE.md                   | next                                                            |
-| no-vague-names                            | CLAUDE.md                   | next                                                            |
-| no-else-after-return                      | Shane (guard clauses)       | next                                                            |
-| no-else-if-chain                          | Shane (guard clauses)       | next                                                            |
+| require-readable-spacing (autofix)        | Shane, effect.md, anti-slop | shipped 0.4.0                                                   |
+| no-wrapper-lambda                         | Shane                       | shipped 0.6.0                                                   |
+| no-loose-helpers                          | Shane, CLAUDE.md            | shipped 0.6.0                                                   |
+| no-non-null-assertion                     | CLAUDE.md                   | shipped 0.7.0                                                   |
+| max-positional-params                     | CLAUDE.md                   | shipped 0.7.0                                                   |
+| no-mixed-logical-ternary                  | CLAUDE.md                   | shipped 0.7.0                                                   |
+| no-vague-names                            | CLAUDE.md                   | shipped 0.7.0                                                   |
+| no-else-after-return                      | Shane (guard clauses)       | shipped 0.7.0                                                   |
+| no-else-if-chain                          | Shane (guard clauses)       | shipped 0.7.0                                                   |
 | slap (warning first)                      | CLAUDE.md                   | next                                                            |
 | no-array-filter-map                       | anti-slop, house:forkyard   | next                                                            |
 | no-reduce-accumulator-copy                | anti-slop                   | next                                                            |
@@ -62,6 +64,7 @@ Sources: `CLAUDE.md` is Shane's global agent policy, `effect.md` his Effect rule
 | no-cached-failure                                                                  | house:sth-retro, effect.md          | shipped 0.1.0 |
 | no-unstable-import                                                                 | effect.md                           | shipped 0.1.0 |
 | transports-from-contract                                                           | house (5 repos)                     | shipped 0.1.0 |
+| no-nested-pipe                                                                     | Shane                               | shipped 0.5.0 |
 | no-manual-effect-error-tag                                                         | anti-slop                           | next          |
 | no-service-constructor-imports                                                     | anti-slop                           | next          |
 | prefer-effect-match                                                                | anti-slop                           | next          |

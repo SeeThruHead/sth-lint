@@ -1,4 +1,14 @@
-import { isFunction, isSingleLine, memberParts, nameOf, nodeAt, nodesAt, typeOf, type Node } from "../kit/Ast.ts"
+import {
+  isArgument,
+  isFunction,
+  isSingleLine,
+  memberParts,
+  nameOf,
+  nodeAt,
+  nodesAt,
+  typeOf,
+  type Node
+} from "../kit/Ast.ts"
 import { defineRule } from "../kit/Rule.ts"
 
 const combinators: ReadonlyArray<string> = ["flatMap", "andThen", "map", "forEach", "tap"]
@@ -12,14 +22,12 @@ const isPipeCall = (node: Node | undefined): boolean => {
   return nameOf(callee) === "pipe" || memberParts(callee).property === "pipe"
 }
 
-const isArgumentOf = (call: Node, node: Node): boolean => nodesAt(call, "arguments").includes(node)
-
 const insidePipeArgument = (node: Node): boolean => {
   const parent = node.parent ?? undefined
 
   if (parent === undefined) return false
 
-  if (isPipeCall(parent) && isArgumentOf(parent, node)) return true
+  if (isPipeCall(parent) && isArgument(node)) return true
 
   return insidePipeArgument(parent)
 }

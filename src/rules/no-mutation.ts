@@ -53,7 +53,7 @@ const isMutatingCall = (callee: Node | undefined): boolean => {
 const checkCall = (report: Reporter) => (node: Node) => {
   const callee = nodeAt(node, "callee")
 
-  if (isMember(callee, "Object", ["assign"]) && !isFresh(firstArgument(node)))
+  if (isMember(callee, { object: "Object", properties: ["assign"] }) && !isFresh(firstArgument(node)))
     return report(node, "Found `Object.assign` onto an existing object.")
 
   if (!isMutatingCall(callee)) return

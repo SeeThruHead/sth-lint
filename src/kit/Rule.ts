@@ -14,26 +14,30 @@ export type Docs = {
   readonly options?: ReadonlyArray<OptionDoc>
 }
 
-export type Reporter = (node: Node, found: string, loc?: Loc) => void
+export type Reporter = (node: Node, found: string) => void
+
+export type Placement = { readonly node: Node; readonly found: string; readonly loc: Loc }
 
 export type Use<Options> = {
   readonly report: Reporter
+  readonly reportAt: (placement: Placement) => void
   readonly options: Options
   readonly filename: string
   readonly context: Context
 }
 
-export type Rule = {
+export type Identity = {
   readonly docsRoot: string
   readonly name: string
   readonly docs: Docs
-  readonly oxlint: CreateRule
 }
 
-export const docsPath = (docsRoot: string, name: string): string => `${docsRoot}/${name}.md`
+export type Rule = Identity & { readonly oxlint: CreateRule }
 
-export const explain = (docsRoot: string, name: string, docs: Docs, found: string): string =>
-  `${found} Why: ${docs.why} Fix: ${docs.fix} Docs: ${docsPath(docsRoot, name)}`
+export const docsPath = (rule: Identity): string => `${rule.docsRoot}/${rule.name}.md`
+
+export const explain = (rule: Identity, found: string): string =>
+  `${found} Why: ${rule.docs.why} Fix: ${rule.docs.fix} Docs: ${docsPath(rule)}`
 
 const defaultDocsRoot = "@sth/lint/docs/rules"
 
@@ -47,28 +51,32 @@ type Spec<Options> = {
 
 const NoOptions = Schema.Struct({})
 
-const reporterFor =
-  (context: Context, docsRoot: string, name: string, docs: Docs): Reporter =>
-  (node, found, loc) =>
-    context.report({ node, message: explain(docsRoot, name, docs, found), ...(loc === undefined ? {} : { loc }) })
+const identityOf = (spec: Omit<Identity, "docsRoot"> & { readonly docsRoot?: string }): Identity => ({
+  docsRoot: spec.docsRoot ?? defaultDocsRoot,
+  name: spec.name,
+  docs: spec.docs
+})
+
+const reportersFor = (context: Context, rule: Identity): Pick<Use<unknown>, "report" | "reportAt"> => ({
+  report: (node, found) => context.report({ node, message: explain(rule, found) }),
+  reportAt: ({ node, found, loc }) => context.report({ node, loc, message: explain(rule, found) })
+})
 
 export const defineRuleWithOptions = <Options>(spec: Spec<Options>): Rule => {
-  const docsRoot = spec.docsRoot ?? defaultDocsRoot
+  const identity = identityOf(spec)
   const decode = Schema.decodeUnknownSync(spec.options)
 
   return {
-    docsRoot,
-    name: spec.name,
-    docs: spec.docs,
+    ...identity,
     oxlint: {
       meta: {
         type: "problem",
-        docs: { description: spec.docs.summary, url: docsPath(docsRoot, spec.name) },
+        docs: { description: spec.docs.summary, url: docsPath(identity) },
         schema: false
       },
       create: (context) =>
         spec.create({
-          report: reporterFor(context, docsRoot, spec.name, spec.docs),
+          ...reportersFor(context, identity),
           options: decode(context.options[0] ?? {}),
           filename: context.filename,
           context
@@ -88,35 +96,36 @@ type Adoption = {
   readonly found: Readonly<Record<string, string>>
 }
 
-const foundFor = (adoption: Adoption, diagnostic: Diagnostic): string =>
-  adoption.found[diagnostic.messageId ?? ""] ?? diagnostic.message ?? adoption.docs.summary
+type Adopted = Identity & Pick<Adoption, "found">
 
-const explainingContext = (context: Context, adoption: Adoption, docsRoot: string): Context => {
+const foundFor = (adopted: Adopted, diagnostic: Diagnostic): string =>
+  adopted.found[diagnostic.messageId ?? ""] ?? diagnostic.message ?? adopted.docs.summary
+
+const explainingContext = (context: Context, adopted: Adopted): Context => {
   const report = (diagnostic: Diagnostic) =>
     context.report({
       ...diagnostic,
       messageId: null,
       data: null,
-      message: explain(docsRoot, adoption.name, adoption.docs, foundFor(adoption, diagnostic))
+      message: explain(adopted, foundFor(adopted, diagnostic))
     })
 
   return Object.create(context, { report: { value: report } })
 }
 
 export const adoptRule = (adoption: Adoption): Rule => {
-  const docsRoot = adoption.docsRoot ?? defaultDocsRoot
+  const identity = identityOf(adoption)
+  const adopted = { ...identity, found: adoption.found }
 
   return {
-    docsRoot,
-    name: adoption.name,
-    docs: adoption.docs,
+    ...identity,
     oxlint: {
       meta: {
         ...adoption.rule.meta,
-        docs: { description: adoption.docs.summary, url: docsPath(docsRoot, adoption.name) },
+        docs: { description: adoption.docs.summary, url: docsPath(identity) },
         messages: {}
       },
-      create: (context) => adoption.rule.create(explainingContext(context, adoption, docsRoot))
+      create: (context) => adoption.rule.create(explainingContext(context, adopted))
     }
   }
 }

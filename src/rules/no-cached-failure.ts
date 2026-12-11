@@ -11,7 +11,7 @@ export const noCachedFailure = defineRule({
   },
   create: ({ report }) => ({
     MemberExpression: (node) => {
-      if (!isMember(node, "Effect", ["cached"])) return
+      if (!isMember(node, { object: "Effect", properties: ["cached"] })) return
 
       report(node, "Found `Effect.cached`.")
     }

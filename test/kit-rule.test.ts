@@ -7,8 +7,9 @@ const firstLine = defineRule({
   docsRoot: "lint/docs",
   name: "first-line",
   docs: { summary: "Test rule.", why: "it is a test.", fix: "nothing to fix.", origin: "This test." },
-  create: ({ report }) => ({
-    Program: (node) => report(node, "Found a program.", { start: { line: 1, column: 0 }, end: { line: 1, column: 3 } })
+  create: ({ reportAt }) => ({
+    Program: (node) =>
+      reportAt({ node, found: "Found a program.", loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 3 } } })
   })
 })
 

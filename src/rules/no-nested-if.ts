@@ -18,7 +18,7 @@ const nestedInIf = (node: Node): boolean => {
 export const noNestedIf = defineRule({
   name: "no-nested-if",
   docs: {
-    summary: "No if inside another if in the same function (else-if chains are fine).",
+    summary: "No if inside another if in the same function (else-if chains are no-else-if-chain's job).",
     why: "each level of nesting multiplies the paths a reader has to hold in mind, and the condition that guards a line ends up far above it.",
     fix: "return early with one-line guard clauses, `if (!user) return`, or move the inner decision into a named helper.",
     origin: "CLAUDE.md, Code: no nested ifs."

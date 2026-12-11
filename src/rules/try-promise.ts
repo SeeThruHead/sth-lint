@@ -11,7 +11,7 @@ export const tryPromise = defineRule({
   },
   create: ({ report }) => ({
     MemberExpression: (node) => {
-      if (!isMember(node, "Effect", ["promise"])) return
+      if (!isMember(node, { object: "Effect", properties: ["promise"] })) return
 
       report(node, "Found `Effect.promise`.")
     }

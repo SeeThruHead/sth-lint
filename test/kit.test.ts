@@ -31,7 +31,7 @@ describe("Ast helpers", () => {
   })
 
   it("only treats member expressions as members", () => {
-    expect(isMember({ type: "Identifier", name: "Effect" }, "Effect", ["gen"])).toBe(false)
+    expect(isMember({ type: "Identifier", name: "Effect" }, { object: "Effect", properties: ["gen"] })).toBe(false)
   })
 
   it("lists ancestors nearest first", () => {

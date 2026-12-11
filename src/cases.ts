@@ -396,6 +396,115 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const sums = pairs.map((a, b) => add(a, b))", errors: 1 }
     ]
   },
+  "no-non-null-assertion": {
+    valid: [
+      { code: "const spec = Option.fromNullishOr(specs[name])", example: true },
+      { code: "const ready = !loading" }
+    ],
+    invalid: [
+      { code: "const spec = specs[name]!", errors: 1, example: true },
+      { code: "const port = server.address()!.port", errors: 1 }
+    ]
+  },
+  "no-else-after-return": {
+    valid: [
+      {
+        code: "const greet = (user) => {\n  if (!user) return 'hello guest'\n\n  return `hello ${user.name}`\n}",
+        example: true
+      },
+      { code: "if (ready) start()\nelse wait()" },
+      { code: "if (ready) { log(); start() } else { wait() }" },
+      { code: "if (ready) { log() }" }
+    ],
+    invalid: [
+      {
+        code: "const greet = (user) => {\n  if (!user) {\n    return 'hello guest'\n  } else {\n    return `hello ${user.name}`\n  }\n}",
+        errors: 1,
+        example: true
+      },
+      { code: "const check = (x) => { if (!x) throw new Error('missing'); else use(x) }", errors: 1 },
+      {
+        code: "const first = (xs) => { if (xs.length === 0) return undefined; else if (xs.length === 1) return xs[0] }",
+        errors: 1
+      }
+    ]
+  },
+  "no-else-if-chain": {
+    valid: [
+      {
+        code: "const label = (minutes) => {\n  if (minutes > 0) return 'late'\n\n  if (minutes < 0) return 'early'\n\n  return 'on time'\n}",
+        example: true
+      },
+      { code: "if (ready) start()\nelse wait()" }
+    ],
+    invalid: [
+      {
+        code: "if (minutes > 0) {\n  show('late')\n} else if (minutes < 0) {\n  show('early')\n} else {\n  show('on time')\n}",
+        errors: 1,
+        example: true
+      },
+      { code: "if (a) one()\nelse if (b) two()\nelse if (c) three()", errors: 1 }
+    ]
+  },
+  "no-mixed-logical-ternary": {
+    valid: [
+      { code: "const canEdit = isOwner && isActive\nconst mode = canEdit ? 'edit' : 'view'", example: true },
+      { code: "const ok = a && b && c" },
+      { code: "const name = user?.name ?? fallback" },
+      { code: "const size = big ? 10 : 1" }
+    ],
+    invalid: [
+      { code: "const mode = isOwner && isActive ? 'edit' : 'view'", errors: 1, example: true },
+      { code: "const show = admin || owner && active", errors: 1 },
+      { code: "const label = ready ? name || 'unnamed' : 'loading'", errors: 1 },
+      { code: "const label = ready ? 'ready' : (name ?? 'unnamed')", errors: 1 },
+      { code: "const show = (admin || owner) && active", errors: 1 }
+    ]
+  },
+  "max-positional-params": {
+    valid: [
+      {
+        code: "const transfer = ({ from, to, amount }: Transfer) => ledger.move({ from, to, amount })",
+        example: true
+      },
+      { code: "const total = items.reduce((sum, item, index, all) => sum + item, 0)" },
+      { code: "const label = (name: string, count: number) => `${name}: ${count}`" },
+      { code: "const add = (a, b) => a + b" },
+      { code: "const save = Effect.fn('save')(function* (user: User, at: Instant) { yield* store(user, at) })" },
+      { code: "const pick = (a, b, c) => a", options: { max: 3 } },
+      { code: "const now = () => clock.now()" },
+      { code: "const later = run(0, (a, b, c) => a)" },
+      { code: "type Callback = (a: string, b: string, c: string) => void" },
+      { code: "const label = (name: string = 'x', count?: number) => name" }
+    ],
+    invalid: [
+      {
+        code: "const transfer = (payer: Account, payee: Account) => ledger.move(payer, payee)",
+        errors: 1,
+        example: true
+      },
+      { code: "function move(from, to, steps) { return [from, to, steps] }", errors: 1 },
+      { code: "const save = Effect.fn('save')(function* (a: A, b: B, c: C) { yield* store(a, b, c) })", errors: 1 },
+      { code: "const save = Effect.fnUntraced(function* (a: A, b: B, c: C) { yield* store(a, b, c) })", errors: 1 },
+      { code: "type Ledger = { readonly move: (from: Id, to: Id) => Effect.Effect<void> }", errors: 1 },
+      { code: "type Ledger = { move(from: Id, amount: Money, to: Id): void }", errors: 1 },
+      { code: "const range = (start: number = 0, end: number = 10) => [start, end]", errors: 1 }
+    ]
+  },
+  "no-vague-names": {
+    valid: [
+      { code: "const unpaidInvoices = invoices.filter(isUnpaid)", example: true },
+      { code: "const { data } = response" },
+      { code: "function load(invoiceId) { return invoiceId }" },
+      { code: "const result = run()", options: { names: ["stuff"] } }
+    ],
+    invalid: [
+      { code: "const result = invoices.filter(isUnpaid)", errors: 1, example: true },
+      { code: "const save = (data) => store(data)", errors: 1 },
+      { code: "function local(here = 1) { return here }", errors: 2 },
+      { code: "const stuff = 1", options: { names: ["stuff"] }, errors: 1 }
+    ]
+  },
   "no-in-guard": {
     valid: [
       {

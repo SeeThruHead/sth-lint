@@ -1,6 +1,6 @@
 # sth/no-nested-if
 
-No if inside another if in the same function (else-if chains are fine).
+No if inside another if in the same function (else-if chains are no-else-if-chain's job).
 
 ## Why
 

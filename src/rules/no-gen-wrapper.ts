@@ -14,7 +14,7 @@ const isNamed = (node: Node): boolean => {
   return namingParents.includes(typeOf(node.parent))
 }
 
-const isEffectGen = (node: Node | undefined): boolean => isCallOf(node, "Effect", ["gen"])
+const isEffectGen = (node: Node | undefined): boolean => isCallOf(node, { object: "Effect", properties: ["gen"] })
 
 const isPipedGen = (node: Node | undefined): boolean => {
   if (typeOf(node) !== "CallExpression") return false
