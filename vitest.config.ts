@@ -5,6 +5,7 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     exclude: ["test/**/*.bun.test.ts", "**/node_modules/**"],
     testTimeout: 20_000,
+    setupFiles: ["test/setup-rule-tester.ts"],
     coverage: {
       enabled: true,
       provider: "istanbul",

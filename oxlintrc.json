@@ -14,7 +14,7 @@
       "rules": { "sth/unknown-at-edge": "off" }
     },
     {
-      "files": ["test/rules.test.ts"],
+      "files": ["test/setup-rule-tester.ts"],
       "rules": { "sth/no-mutation": "off" }
     }
   ]

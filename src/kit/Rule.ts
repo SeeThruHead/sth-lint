@@ -1,9 +1,9 @@
 import { Schema } from "effect"
-import type { Node } from "./Ast.ts"
+import type { Loc, Node } from "./Ast.ts"
 
 export type Comment = Node & { readonly type: string; readonly value: string }
 
-export type Report = { readonly node: Node; readonly message: string }
+export type Report = { readonly node: Node; readonly message: string; readonly loc?: Loc }
 
 export type Context = {
   readonly filename: string
@@ -27,7 +27,7 @@ export type Docs = {
   readonly options?: ReadonlyArray<OptionDoc>
 }
 
-export type Reporter = (node: Node, found: string) => void
+export type Reporter = (node: Node, found: string, loc?: Loc) => void
 
 export type Use<Options> = {
   readonly report: Reporter
@@ -69,8 +69,8 @@ const NoOptions = Schema.Struct({})
 
 const reporterFor =
   (context: Context, docsRoot: string, name: string, docs: Docs): Reporter =>
-  (node, found) =>
-    context.report({ node, message: explain(docsRoot, name, docs, found) })
+  (node, found, loc) =>
+    context.report({ node, message: explain(docsRoot, name, docs, found), ...(loc === undefined ? {} : { loc }) })
 
 export const defineRuleWithOptions = <Options>(spec: Spec<Options>): Rule => {
   const docsRoot = spec.docsRoot ?? "@sth/lint/docs/rules"

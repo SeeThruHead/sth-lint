@@ -4,9 +4,6 @@ import { cases, type Case, type RuleOptions } from "../src/cases.ts"
 import { all } from "../src/rules.ts"
 import plugin from "../src/plugin.ts"
 
-RuleTester.describe = describe
-RuleTester.it = it
-
 const tester = new RuleTester({ languageOptions: { sourceType: "module", parserOptions: { lang: "ts" } } })
 
 const explained = (name: string): RegExp =>
