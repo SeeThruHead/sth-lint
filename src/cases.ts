@@ -315,6 +315,33 @@ export const cases: Readonly<Record<string, Cases>> = {
       }
     ]
   },
+  "no-nested-pipe": {
+    valid: [
+      {
+        code: "const fetched = fetchUser(id).pipe(Effect.retry(policy), Effect.timeout('5 seconds'))",
+        example: true
+      },
+      { code: "const names = users.pipe(Effect.map((user) => user.name))" },
+      { code: "const loaded = load(id).pipe(Effect.flatMap(save))" },
+      { code: "const chained = load(id).pipe(Effect.retry(policy)).pipe(Effect.orDie)" },
+      { code: "const tapped = load(id).pipe(Effect.tap(() => Effect.log('loaded')))" },
+      { code: "const each = Effect.forEach(items, (item) => {\n  return save(item)\n})" },
+      { code: "const plain = load(id).pipe(Effect.catch(recover))" }
+    ],
+    invalid: [
+      {
+        code: "const plan = loadUser(id).pipe(\n  Effect.flatMap((user) => planFor(user).pipe(Effect.map(summarize)))\n)",
+        errors: 2,
+        example: true
+      },
+      { code: "const nested = pipe(a, (x) => x.pipe(f))", errors: 1 },
+      {
+        code: "const stepped = load(id).pipe(\n  Effect.andThen((row) => {\n    const value = decode(row)\n    return save(value)\n  })\n)",
+        errors: 1
+      },
+      { code: "const flat = load(id).pipe(Effect.map((row) => Effect.flatMap(row, save)))", errors: 1 }
+    ]
+  },
   "no-in-guard": {
     valid: [
       {

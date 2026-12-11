@@ -9,6 +9,7 @@ import { noFailNew } from "./rules/no-fail-new.ts"
 import { noGenWrapper } from "./rules/no-gen-wrapper.ts"
 import { noGetOrThrow } from "./rules/no-get-or-throw.ts"
 import { noInGuard } from "./rules/no-in-guard.ts"
+import { noNestedPipe } from "./rules/no-nested-pipe.ts"
 import { requireReadableSpacing } from "./rules/require-readable-spacing.ts"
 import { noLet } from "./rules/no-let.ts"
 import { noLoops } from "./rules/no-loops.ts"
@@ -47,6 +48,7 @@ export const effect: ReadonlyArray<Rule> = [
   configDecodedOnce,
   noFailNew,
   noGetOrThrow,
+  noNestedPipe,
   noCachedFailure,
   noUnstableImport,
   transportsFromContract

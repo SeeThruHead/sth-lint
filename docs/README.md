@@ -31,6 +31,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/config-decoded-once](rules/config-decoded-once.md) | No `Schema.decode*Sync` inside `Layer.sync`. |
 | [sth/no-fail-new](rules/no-fail-new.md) | Inside a generator, yield an error instead of `Effect.fail(new X(...))`. |
 | [sth/no-get-or-throw](rules/no-get-or-throw.md) | No `getOrThrow` or `getOrThrowWith`. |
+| [sth/no-nested-pipe](rules/no-nested-pipe.md) | A `.pipe` is a flat chain of operators; a pipe inside a pipe, or a combinator callback that pipes, flatMaps or spans lines, is written with `Effect.gen` or `Effect.fn`. |
 | [sth/no-cached-failure](rules/no-cached-failure.md) | No `Effect.cached`; cache with a time to live. |
 | [sth/no-unstable-import](rules/no-unstable-import.md) | No imports from `effect/unstable/*`. |
 | [sth/transports-from-contract](rules/transports-from-contract.md) | Only the contract module builds RPC procedures, MCP tools and HTTP APIs. |

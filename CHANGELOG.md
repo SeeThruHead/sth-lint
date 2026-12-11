@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+New rule in the preset: `no-nested-pipe`. A pipe inside another pipe's arguments, or a `flatMap`/`andThen`/`map`/`forEach`/`tap` callback inside a pipe that pipes, flatMaps or spans lines, is reported; write it with `Effect.gen` or `Effect.fn` and named `yield*` steps.
+
 ## 0.4.0
 
 New rule in the preset: `require-readable-spacing`, with autofix. It adds blank lines between top-level declarations, around multiline bindings, before control flow and returns, and after blocks. Expect many findings on first upgrade; run `oxlint --fix`, then your formatter.

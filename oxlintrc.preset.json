@@ -27,6 +27,7 @@
     "sth/config-decoded-once": "error",
     "sth/no-fail-new": "error",
     "sth/no-get-or-throw": "error",
+    "sth/no-nested-pipe": "error",
     "sth/no-cached-failure": "error",
     "sth/no-unstable-import": "error",
     "sth/transports-from-contract": "error"
