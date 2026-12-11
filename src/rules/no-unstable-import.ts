@@ -5,6 +5,7 @@ const unstable = /^(effect|@effect\/[^/]+)\/unstable(\/|$)/
 
 const checkSource = (report: Reporter) => (node: Node) => {
   const source = stringAt(field(node, "source"), "value")
+
   if (source === undefined || !unstable.test(source)) return
 
   report(node, `Found an import from \`${source}\`.`)

@@ -19,6 +19,7 @@ const isEffectGen = (node: Node | undefined): boolean => isCallOf(node, "Effect"
 const isPipedGen = (node: Node | undefined): boolean => {
   if (typeOf(node) !== "CallExpression") return false
   const callee = nodeAt(node, "callee")
+
   if (callee?.type !== "MemberExpression") return false
 
   return isEffectGen(nodeAt(callee, "object"))
@@ -26,8 +27,10 @@ const isPipedGen = (node: Node | undefined): boolean => {
 
 const returned = (fn: Node): Node | undefined => {
   const body = nodeAt(fn, "body")
+
   if (body?.type !== "BlockStatement") return body
   const statements = nodesAt(body, "body")
+
   if (statements.length !== 1) return undefined
 
   return statements[0]?.type === "ReturnStatement" ? nodeAt(statements[0], "argument") : undefined
@@ -35,6 +38,7 @@ const returned = (fn: Node): Node | undefined => {
 
 const wrapsGen = (fn: Node): boolean => {
   if (field(fn, "generator") === true) return false
+
   if (!isNamed(fn)) return false
   const value = returned(fn)
 

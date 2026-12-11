@@ -20,6 +20,7 @@ export const deterministic = defineRule({
     MemberExpression: (node) => {
       const parts = memberParts(node)
       const name = `${parts.object}.${parts.property}`
+
       if (!nondeterministic.includes(name)) return
 
       report(node, `Found \`${name}\`.`)

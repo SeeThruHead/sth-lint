@@ -10,7 +10,7 @@ export default defineConfig({
       enabled: true,
       provider: "istanbul",
       include: ["src/**/*.ts"],
-      exclude: ["src/plugin.ts", "src/kit.ts", "src/kit/index.ts"],
+      exclude: ["src/plugin.ts", "src/kit.ts", "src/kit/index.ts", "src/vendor/**"],
       reporter: ["text-summary"],
       thresholds: { lines: 100, branches: 100, functions: 100, statements: 100 }
     }

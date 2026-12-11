@@ -97,4 +97,8 @@ Repos pin an exact version. To take a new one, run `bun add -d --exact @sth/lint
 
 ## License
 
-MIT
+MIT.
+
+## Credits
+
+Several rules come from [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) by Dillon Mulroy (MIT, copyright 2026 Dillon Mulroy; license kept at `src/vendor/ANTI-SLOP-LICENSE`), rewritten or wrapped to give this package's found/why/fix messages. `require-readable-spacing` runs on the `padding-line-between-statements` engine vendored from [ESLint Stylistic](https://github.com/eslint-stylistic/eslint-stylistic) (MIT, license kept at `src/vendor/eslint-stylistic/LICENSE`, provenance in `UPSTREAM.md` there).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+New rule in the preset: `require-readable-spacing`, with autofix. It adds blank lines between top-level declarations, around multiline bindings, before control flow and returns, and after blocks. Expect many findings on first upgrade; run `oxlint --fix`, then your formatter.
+
+Kit: `adoptRule` wraps an existing oxlint rule so its reports carry the found/why/fix message. The kit's `Context`, `Visitor` and `Rule.oxlint` are now oxlint's own types from `@oxlint/plugins` (a new dependency).
+
 ## 0.3.0
 
 New rule in the preset: `no-in-guard` (no `"field" in value` to narrow a value, outside a type guard or a Schema/Predicate call). Expect findings where code narrows unions with `in`.

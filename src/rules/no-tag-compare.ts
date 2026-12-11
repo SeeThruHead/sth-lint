@@ -17,6 +17,7 @@ export const noTagCompare = defineRule({
   create: ({ report }) => ({
     BinaryExpression: (node) => {
       if (!comparisons.includes(textAt(node, "operator"))) return
+
       if (!isTagRead(nodeAt(node, "left")) && !isTagRead(nodeAt(node, "right"))) return
 
       report(node, "Found a `_tag` comparison.")

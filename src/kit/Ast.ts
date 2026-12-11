@@ -46,6 +46,7 @@ export const keyName = (node: unknown): string | undefined => nameOf(node) ?? st
 
 const propertyName = (member: unknown): string => {
   const property = field(member, "property")
+
   if (field(member, "computed") === true) return textAt(property, "value")
 
   return textAt(property, "name")
@@ -76,6 +77,7 @@ export const isFunction = (node: unknown): boolean => functionTypes.includes(typ
 
 export const ancestors = (node: Node): ReadonlyArray<Node> => {
   const parent = node.parent
+
   if (!isNode(parent)) return []
 
   return [parent, ...ancestors(parent)]

@@ -33,6 +33,7 @@ export const unknownAtEdge = defineRuleWithOptions({
   create: ({ report, options, filename }) => ({
     TSUnknownKeyword: (node) => {
       if (matchesAny(filename, options.edges)) return
+
       if (isExempt(node)) return
 
       report(node, "Found `unknown` away from the edge.")

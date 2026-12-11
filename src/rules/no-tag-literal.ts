@@ -16,6 +16,7 @@ export const noTagLiteral = defineRule({
   create: ({ report }) => ({
     Property: (node) => {
       if (!keyIsTag(node)) return
+
       if (!isObjectLiteralProperty(node)) return
 
       report(node, "Found an object literal with `_tag`.")

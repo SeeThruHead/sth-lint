@@ -35,8 +35,11 @@ export const runAtEntryOnly = defineRuleWithOptions({
   create: ({ report, options, filename }) => ({
     MemberExpression: (node) => {
       const parts = memberParts(node)
+
       if (!runtimes.includes(parts.object)) return
+
       if (!parts.property.startsWith("run")) return
+
       if (matchesAny(filename, options.entries)) return
 
       report(node, `Found \`${parts.object}.${parts.property}\` outside an entry file.`)

@@ -34,7 +34,9 @@ const isFresh = (node: Node | undefined): boolean => freshValueTypes.includes(ty
 
 const isMutatingCall = (callee: Node | undefined): boolean => {
   const parts = memberParts(callee)
+
   if (!mutatingMethods.includes(parts.property)) return false
+
   if (isModuleName(parts.object)) return false
 
   return !(parts.property === "fill" && isLocator(nodeAt(callee, "object")))
@@ -42,8 +44,10 @@ const isMutatingCall = (callee: Node | undefined): boolean => {
 
 const checkCall = (report: Reporter) => (node: Node) => {
   const callee = nodeAt(node, "callee")
+
   if (isMember(callee, "Object", ["assign"]) && !isFresh(firstArgument(node)))
     return report(node, "Found `Object.assign` onto an existing object.")
+
   if (!isMutatingCall(callee)) return
 
   report(node, `Found \`${memberParts(callee).property}()\`, which changes the array in place.`)

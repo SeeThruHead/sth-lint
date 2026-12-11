@@ -15,6 +15,7 @@ Tests run under Node (`vitest run`), because oxlint's `RuleTester` does not run 
 - `src/rules.ts`: the rule list, split into general and Effect. `src/plugin.ts`: the oxlint plugin (`sth`).
 - `src/cases.ts`: passing and failing cases for every rule. `test/rules.test.ts` runs them through oxlint's `RuleTester` and checks every message has all three parts. Cases marked `example` become the docs page's examples.
 - `tools/render-docs.ts`: renders `docs/` from rules and cases; `test/docs.test.ts` fails when `docs/` is stale.
+- `src/vendor/`: third-party rule engines kept as close to upstream as possible, each with its LICENSE and an `UPSTREAM.md` saying where it came from and what changed. Excluded from this repo's lint, format and coverage; a rule built on one wraps it with `adoptRule` from `src/kit/Rule.ts`, which maps the upstream message ids to "found" text.
 - `oxlintrc.preset.json`: the preset consumers extend. `oxlintrc.json`: this repo's own config.
 
 ## Adding a rule

@@ -7,7 +7,7 @@ export type Case = {
   readonly example?: true
 }
 
-export type Invalid = Case & { readonly errors: number }
+export type Invalid = Case & { readonly errors: number; readonly output?: string }
 
 export type Cases = { readonly valid: ReadonlyArray<Case>; readonly invalid: ReadonlyArray<Invalid> }
 
@@ -265,6 +265,53 @@ export const cases: Readonly<Record<string, Cases>> = {
         code: "const find = Effect.fn('Users.find')(function* (id) {\n  return yield* Effect.fail(new NotFound({ id }))\n})",
         errors: 1,
         example: true
+      }
+    ]
+  },
+  "require-readable-spacing": {
+    valid: [
+      {
+        code: "const total = (items: ReadonlyArray<number>) => {\n  const sum = items.reduce((a, b) => a + b, 0)\n  const count = items.length\n\n  return sum / count\n}",
+        example: true
+      },
+      { code: "import { a } from 'a'\nimport { b } from 'b'\n\nexport const c = a + b" },
+      { code: "const a = 1\nconst b = 2" },
+      {
+        code: "function f(a: string): string\nfunction f(a: number): number\nfunction f(a: string | number) { return a }"
+      },
+      {
+        code: "const run = Effect.gen(function* () {\n  const a = yield* A\n  const b = yield* B\n\n  return a + b\n})"
+      },
+      { code: "const a = 1 // trailing\nconst b = 2" }
+    ],
+    invalid: [
+      {
+        code: "const total = (items: ReadonlyArray<number>) => {\n  const sum = items.reduce((a, b) => a + b, 0)\n  return sum / items.length\n}",
+        output:
+          "const total = (items: ReadonlyArray<number>) => {\n  const sum = items.reduce((a, b) => a + b, 0)\n\n  return sum / items.length\n}",
+        errors: 1,
+        example: true
+      },
+      {
+        code: "import { a } from 'a'\nexport const b = a",
+        output: "import { a } from 'a'\n\nexport const b = a",
+        errors: 1
+      },
+      {
+        code: "const step = () => {\n  if (done) {\n    stop()\n  }\n  go()\n}",
+        output: "const step = () => {\n  if (done) {\n    stop()\n  }\n\n  go()\n}",
+        errors: 1
+      },
+      {
+        code: "type A = string\nconst a: A = 'x'",
+        output: "type A = string\n\nconst a: A = 'x'",
+        errors: 1
+      },
+      { code: "const a = 1\nexport { a }", output: "const a = 1\n\nexport { a }", errors: 1 },
+      {
+        code: "const a = 1\n// b\nconst b = 2",
+        output: "const a = 1\n\n// b\nconst b = 2",
+        errors: 1
       }
     ]
   },

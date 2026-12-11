@@ -15,6 +15,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |
 | [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback spreads its accumulator into a new object or array. |
 | [sth/no-in-guard](rules/no-in-guard.md) | No `in` operator as a type guard (`"port" in address`), outside a Schema or Predicate definition. |
+| [sth/require-readable-spacing](rules/require-readable-spacing.md) | A blank line separates top-level declarations, multiline bindings, control flow, returns and the statement after a block; short single-line bindings, imports and overloads stay grouped. |
 
 ## Effect
 

@@ -7,6 +7,7 @@ const collectionTypes: ReadonlyArray<string> = ["ObjectExpression", "ArrayExpres
 
 const returnedValue = (fn: Node): Node | undefined => {
   const body = nodeAt(fn, "body")
+
   if (body?.type !== "BlockStatement") return body
   const last = nodesAt(body, "body").at(-1)
 
@@ -23,6 +24,7 @@ const spreadsName = (value: Node | undefined, name: string): boolean => {
 const spreadsAccumulator = (callback: Node | undefined): boolean => {
   if (callback === undefined) return false
   const accumulator = nameOf(nodesAt(callback, "params")[0])
+
   if (accumulator === undefined) return false
 
   return spreadsName(returnedValue(callback), accumulator)
@@ -39,6 +41,7 @@ export const noAccumulatorSpread = defineRule({
   create: ({ report }) => ({
     CallExpression: (node) => {
       if (!reducers.includes(memberParts(field(node, "callee")).property)) return
+
       if (!spreadsAccumulator(firstArgument(node))) return
 
       report(node, "Found a reduce that spreads its accumulator on every step.")

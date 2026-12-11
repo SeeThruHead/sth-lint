@@ -14,6 +14,7 @@ export const noGetOrThrow = defineRule({
   create: ({ report }) => ({
     MemberExpression: (node) => {
       const parts = memberParts(node)
+
       if (!throwing.includes(parts.property)) return
 
       report(node, `Found \`${parts.property}\`.`)

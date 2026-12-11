@@ -23,6 +23,7 @@ export const noInGuard = defineRule({
   create: ({ report }) => ({
     BinaryExpression: (node) => {
       if (textAt(node, "operator") !== "in") return
+
       if (insideDefinition(node)) return
 
       report(node, "Found an `in` check used to narrow a value.")

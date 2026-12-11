@@ -3,7 +3,7 @@
   "extends": ["./oxlintrc.preset.json"],
   "jsPlugins": ["./dist/plugin.js"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "ignorePatterns": ["dist/**", "coverage/**", "docs/**"],
+  "ignorePatterns": ["dist/**", "coverage/**", "docs/**", "src/vendor/**"],
   "rules": {
     "no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     "sth/run-at-entry-only": ["error", { "entries": ["tools/*-hook.ts"] }]

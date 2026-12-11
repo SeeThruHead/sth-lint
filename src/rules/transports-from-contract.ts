@@ -32,7 +32,9 @@ export const transportsFromContract = defineRuleWithOptions({
   create: ({ report, options, filename }) => ({
     MemberExpression: (node) => {
       const parts = memberParts(node)
+
       if (!buildsTransport(parts)) return
+
       if (matchesAny(filename, options.owners)) return
 
       report(node, `Found \`${parts.object}.${parts.property}\` outside the contract module.`)

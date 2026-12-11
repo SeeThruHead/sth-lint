@@ -12,7 +12,9 @@ export const noMultilineLogical = defineRule({
   create: ({ report }) => ({
     LogicalExpression: (node) => {
       if (node.parent?.type === "LogicalExpression") return
+
       if (stringAt(node, "operator") === "??") return
+
       if (isSingleLine(node)) return
 
       report(

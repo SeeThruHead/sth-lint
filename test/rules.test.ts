@@ -25,6 +25,7 @@ all.forEach((rule) => {
     valid: ruleCases.valid.map(shaped),
     invalid: ruleCases.invalid.map((testCase) => ({
       ...shaped(testCase),
+      ...(testCase.output === undefined ? {} : { output: testCase.output }),
       errors: Array.from({ length: testCase.errors }, () => ({ message: explained(rule.name) }))
     }))
   })
@@ -34,7 +35,9 @@ describe("the rule set", () => {
   it("has passing and failing cases, with a docs example of each, for every rule", () => {
     const missing = all.filter((rule) => {
       const ruleCases = cases[rule.name]
+
       if (ruleCases === undefined) return true
+
       if (!ruleCases.valid.some((testCase) => testCase.example)) return true
 
       return !ruleCases.invalid.some((testCase) => testCase.example)

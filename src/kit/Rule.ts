@@ -1,21 +1,8 @@
+import type { Context, CreateRule, Diagnostic, Visitor } from "@oxlint/plugins"
 import { Schema } from "effect"
 import type { Loc, Node } from "./Ast.ts"
 
-export type Comment = Node & { readonly type: string; readonly value: string }
-
-export type Report = { readonly node: Node; readonly message: string; readonly loc?: Loc }
-
-export type Context = {
-  readonly filename: string
-  readonly options: ReadonlyArray<unknown>
-  report(report: Report): void
-  readonly sourceCode: {
-    getAllComments(): ReadonlyArray<Comment>
-    getText(node?: Node): string
-  }
-}
-
-export type Visitor = Readonly<Record<string, (node: Node) => void>>
+export type { Context, Visitor }
 
 export type OptionDoc = { readonly name: string; readonly description: string }
 
@@ -36,26 +23,19 @@ export type Use<Options> = {
   readonly context: Context
 }
 
-export type OxlintRule = {
-  readonly meta: {
-    readonly type: "problem"
-    readonly docs: { readonly description: string; readonly url: string }
-    readonly schema: ReadonlyArray<unknown> | false
-  }
-  readonly create: (context: Context) => Visitor
-}
-
 export type Rule = {
   readonly docsRoot: string
   readonly name: string
   readonly docs: Docs
-  readonly oxlint: OxlintRule
+  readonly oxlint: CreateRule
 }
 
 export const docsPath = (docsRoot: string, name: string): string => `${docsRoot}/${name}.md`
 
 export const explain = (docsRoot: string, name: string, docs: Docs, found: string): string =>
   `${found} Why: ${docs.why} Fix: ${docs.fix} Docs: ${docsPath(docsRoot, name)}`
+
+const defaultDocsRoot = "@sth/lint/docs/rules"
 
 type Spec<Options> = {
   readonly name: string
@@ -73,7 +53,7 @@ const reporterFor =
     context.report({ node, message: explain(docsRoot, name, docs, found), ...(loc === undefined ? {} : { loc }) })
 
 export const defineRuleWithOptions = <Options>(spec: Spec<Options>): Rule => {
-  const docsRoot = spec.docsRoot ?? "@sth/lint/docs/rules"
+  const docsRoot = spec.docsRoot ?? defaultDocsRoot
   const decode = Schema.decodeUnknownSync(spec.options)
 
   return {
@@ -99,6 +79,47 @@ export const defineRuleWithOptions = <Options>(spec: Spec<Options>): Rule => {
 
 export const defineRule = (spec: Omit<Spec<{}>, "options">): Rule =>
   defineRuleWithOptions({ ...spec, options: NoOptions })
+
+type Adoption = {
+  readonly name: string
+  readonly docs: Docs
+  readonly docsRoot?: string
+  readonly rule: CreateRule
+  readonly found: Readonly<Record<string, string>>
+}
+
+const foundFor = (adoption: Adoption, diagnostic: Diagnostic): string =>
+  adoption.found[diagnostic.messageId ?? ""] ?? diagnostic.message ?? adoption.docs.summary
+
+const explainingContext = (context: Context, adoption: Adoption, docsRoot: string): Context => {
+  const report = (diagnostic: Diagnostic) =>
+    context.report({
+      ...diagnostic,
+      messageId: null,
+      data: null,
+      message: explain(docsRoot, adoption.name, adoption.docs, foundFor(adoption, diagnostic))
+    })
+
+  return Object.create(context, { report: { value: report } })
+}
+
+export const adoptRule = (adoption: Adoption): Rule => {
+  const docsRoot = adoption.docsRoot ?? defaultDocsRoot
+
+  return {
+    docsRoot,
+    name: adoption.name,
+    docs: adoption.docs,
+    oxlint: {
+      meta: {
+        ...adoption.rule.meta,
+        docs: { description: adoption.docs.summary, url: docsPath(docsRoot, adoption.name) },
+        messages: {}
+      },
+      create: (context) => adoption.rule.create(explainingContext(context, adoption, docsRoot))
+    }
+  }
+}
 
 export const definePlugin = (name: string, rules: ReadonlyArray<Rule>) => ({
   meta: { name },

@@ -18,7 +18,9 @@ export const noFailNew = defineRule({
   create: ({ report }) => ({
     CallExpression: (node) => {
       if (!isCallOf(node, "Effect", ["fail"])) return
+
       if (firstArgument(node)?.type !== "NewExpression") return
+
       if (!insideGenerator(node)) return
 
       report(node, "Found `Effect.fail(new ...)` inside a generator.")

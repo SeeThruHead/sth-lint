@@ -2,8 +2,11 @@ const globToken = /\*\*\/|\*\*|\*|\?|[.+^${}()|[\]\\]/g
 
 const tokenPattern = (token: string): string => {
   if (token === "**/") return "(?:.*/)?"
+
   if (token === "**") return ".*"
+
   if (token === "*") return "[^/]*"
+
   if (token === "?") return "[^/]"
 
   return `\\${token}`

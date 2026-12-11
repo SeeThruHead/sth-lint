@@ -3,9 +3,13 @@ import { defineRule } from "../kit/Rule.ts"
 
 const nestedInIf = (node: Node): boolean => {
   const parent = node.parent
+
   if (!isNode(parent)) return false
+
   if (isFunction(parent)) return false
+
   if (parent.type === "IfStatement" && field(parent, "alternate") === node) return nestedInIf(parent)
+
   if (parent.type === "IfStatement") return true
 
   return nestedInIf(parent)

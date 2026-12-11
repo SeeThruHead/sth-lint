@@ -15,6 +15,7 @@ export const noLet = defineRule({
   create: ({ report }) => ({
     VariableDeclaration: (node) => {
       const kind = stringAt(node, "kind")
+
       if (kind !== "let" && kind !== "var") return
 
       report(node, `Found \`${kind} ${declaredName(node)}\`.`)
