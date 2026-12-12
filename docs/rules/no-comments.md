@@ -4,11 +4,11 @@ No code comments (tool directives such as oxlint-disable and @ts-expect-error ar
 
 ## Why
 
-Comments drift from the code and nothing checks them; the why of a change belongs in its commit message, where `git blame` on the line finds it, and the what belongs in names and types.
+A comment goes stale while the code moves on, and nothing checks it; needing one is a smell that the code isn't saying what it does. The why of a change belongs in its commit message, where `git blame` on the line finds it.
 
 ## Fix
 
-Delete the comment, carry the meaning in a name or a type (`const retryAfterRateLimit = ...`, a branded `UserId`), and put the reason in the commit message.
+Delete the comment and make the code say it: rename a constant that needs explaining (`const retryAfterRateLimit = 3`), pull hard logic into a named function (`isEligibleForRefund(order)`), and name operations rather than intermediate variables, point-free where it reads well (`Array.filter(orders, isOverdue)`); put the reason in the commit message.
 
 ## Flagged
 

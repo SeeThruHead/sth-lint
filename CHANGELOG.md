@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+
+- `no-comments` explains more in its message: a comment goes stale, needing one means the code isn't self-documenting, and the fix is a better constant name, a named function for hard logic, or named operations in place of intermediate variables.
+
 ## 0.8.1
 
 - `no-object-type` no longer reports `{}` as a fieldless variant in an object type passed as a type argument (`Data.TaggedEnum<{ Pending: {}; Succeeded: { value: number } }>`). `Record<string, {}>` and `{}` fields elsewhere are still reported.
