@@ -15,6 +15,11 @@ import { noElseIfChain } from "./rules/no-else-if-chain.ts"
 import { noMixedLogicalTernary } from "./rules/no-mixed-logical-ternary.ts"
 import { maxPositionalParams } from "./rules/max-positional-params.ts"
 import { noVagueNames } from "./rules/no-vague-names.ts"
+import { noArrayFilterMap } from "./rules/no-array-filter-map.ts"
+import { noReflect } from "./rules/no-reflect.ts"
+import { noRuntimeTypeof } from "./rules/no-runtime-typeof.ts"
+import { noObjectType } from "./rules/no-object-type.ts"
+import { noModuleMocking } from "./rules/no-module-mocking.ts"
 import { noNestedPipe } from "./rules/no-nested-pipe.ts"
 import { noWrapperLambda } from "./rules/no-wrapper-lambda.ts"
 import { noLooseHelpers } from "./rules/no-loose-helpers.ts"
@@ -50,7 +55,12 @@ export const general: ReadonlyArray<Rule> = [
   noElseIfChain,
   noMixedLogicalTernary,
   maxPositionalParams,
-  noVagueNames
+  noVagueNames,
+  noArrayFilterMap,
+  noReflect,
+  noRuntimeTypeof,
+  noObjectType,
+  noModuleMocking
 ]
 
 export const effect: ReadonlyArray<Rule> = [

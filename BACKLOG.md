@@ -6,46 +6,42 @@ Sources: `CLAUDE.md` is Shane's global agent policy, `effect.md` his Effect rule
 
 ## General
 
-| Rule                                      | Source                      | Status                                                          |
-| ----------------------------------------- | --------------------------- | --------------------------------------------------------------- |
-| no-loops                                  | CLAUDE.md, house (29 repos) | shipped 0.1.0                                                   |
-| no-let                                    | CLAUDE.md, house (30 repos) | shipped 0.1.0                                                   |
-| no-mutation                               | CLAUDE.md, house (30 repos) | shipped 0.1.0                                                   |
-| no-comments                               | CLAUDE.md, house (30 repos) | shipped 0.1.0                                                   |
-| no-nested-if                              | CLAUDE.md, house (30 repos) | shipped 0.1.0                                                   |
-| no-multiline-logical                      | CLAUDE.md, house (30 repos) | shipped 0.1.0                                                   |
-| no-casts                                  | house (30 repos)            | shipped 0.1.0                                                   |
-| no-accumulator-spread                     | house:sth-retro, anti-slop  | shipped 0.1.0                                                   |
-| no-in-guard                               | Shane (forkyard Waker bug)  | shipped 0.3.0                                                   |
-| require-readable-spacing (autofix)        | Shane, effect.md, anti-slop | shipped 0.4.0                                                   |
-| no-wrapper-lambda                         | Shane                       | shipped 0.6.0                                                   |
-| no-loose-helpers                          | Shane, CLAUDE.md            | shipped 0.6.0                                                   |
-| no-non-null-assertion                     | CLAUDE.md                   | shipped 0.7.0                                                   |
-| max-positional-params                     | CLAUDE.md                   | shipped 0.7.0                                                   |
-| no-mixed-logical-ternary                  | CLAUDE.md                   | shipped 0.7.0                                                   |
-| no-vague-names                            | CLAUDE.md                   | shipped 0.7.0                                                   |
-| no-else-after-return                      | Shane (guard clauses)       | shipped 0.7.0                                                   |
-| no-else-if-chain                          | Shane (guard clauses)       | shipped 0.7.0                                                   |
-| slap (warning first)                      | CLAUDE.md                   | next                                                            |
-| no-array-filter-map                       | anti-slop, house:forkyard   | next                                                            |
-| no-reduce-accumulator-copy                | anti-slop                   | next                                                            |
-| no-chained-type-assertions                | anti-slop, house:forkyard   | next                                                            |
-| no-known-value-widening                   | anti-slop                   | next                                                            |
-| no-module-mocking                         | anti-slop                   | next                                                            |
-| no-object-parameters                      | anti-slop                   | next                                                            |
-| no-reflect-apply                          | anti-slop                   | next                                                            |
-| no-reflect-get                            | anti-slop                   | next                                                            |
-| no-runtime-typeof                         | anti-slop                   | next                                                            |
-| no-unknown-parameters                     | anti-slop                   | next                                                            |
-| no-unknown-returns                        | anti-slop                   | next                                                            |
-| no-unknown-type-aliases                   | anti-slop                   | next                                                            |
-| no-unsafe-dictionary-type                 | anti-slop                   | next                                                            |
-| no-widen-then-assert                      | anti-slop                   | next                                                            |
-| no-shape-in-symbol-names                  | anti-slop                   | rejected: Shane allows "shape" in names                         |
-| no-conditional-empty-object-spread        | anti-slop                   | rejected: one-line conditional spreads are allowed by CLAUDE.md |
-| require-safety-comment-for-type-assertion | anti-slop                   | rejected: no comments; sth/no-casts bans the cast instead       |
-| file-size, model-size                     | house:sth-retro             | planned                                                         |
-| no-test-code-in-production                | house (2 repos)             | planned                                                         |
+| Rule                                                               | Source                                                      | Status                                                               |
+| ------------------------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------- |
+| no-loops                                                           | CLAUDE.md, house (29 repos)                                 | shipped 0.1.0                                                        |
+| no-let                                                             | CLAUDE.md, house (30 repos)                                 | shipped 0.1.0                                                        |
+| no-mutation                                                        | CLAUDE.md, house (30 repos)                                 | shipped 0.1.0                                                        |
+| no-comments                                                        | CLAUDE.md, house (30 repos)                                 | shipped 0.1.0                                                        |
+| no-nested-if                                                       | CLAUDE.md, house (30 repos)                                 | shipped 0.1.0                                                        |
+| no-multiline-logical                                               | CLAUDE.md, house (30 repos)                                 | shipped 0.1.0                                                        |
+| no-casts                                                           | house (30 repos)                                            | shipped 0.1.0                                                        |
+| no-accumulator-spread                                              | house:sth-retro, anti-slop                                  | shipped 0.1.0                                                        |
+| no-in-guard                                                        | Shane (forkyard Waker bug)                                  | shipped 0.3.0                                                        |
+| require-readable-spacing (autofix)                                 | Shane, effect.md, anti-slop                                 | shipped 0.4.0                                                        |
+| no-wrapper-lambda                                                  | Shane                                                       | shipped 0.6.0                                                        |
+| no-loose-helpers                                                   | Shane, CLAUDE.md                                            | shipped 0.6.0                                                        |
+| no-non-null-assertion                                              | CLAUDE.md                                                   | shipped 0.7.0                                                        |
+| max-positional-params                                              | CLAUDE.md                                                   | shipped 0.7.0                                                        |
+| no-mixed-logical-ternary                                           | CLAUDE.md                                                   | shipped 0.7.0                                                        |
+| no-vague-names                                                     | CLAUDE.md                                                   | shipped 0.7.0                                                        |
+| no-else-after-return                                               | Shane (guard clauses)                                       | shipped 0.7.0                                                        |
+| no-else-if-chain                                                   | Shane (guard clauses)                                       | shipped 0.7.0                                                        |
+| slap (warning first)                                               | CLAUDE.md                                                   | next                                                                 |
+| no-array-filter-map                                                | anti-slop, house:forkyard                                   | shipped 0.8.0                                                        |
+| no-reduce-accumulator-copy                                         | anti-slop                                                   | shipped 0.8.0, folded into no-accumulator-spread                     |
+| no-chained-type-assertions                                         | anti-slop, house:forkyard                                   | covered: sth/no-casts bans every cast                                |
+| no-known-value-widening                                            | anti-slop                                                   | planned: its fix (`satisfies`) clashes with the planned no-satisfies |
+| no-module-mocking                                                  | anti-slop                                                   | shipped 0.8.0                                                        |
+| no-object-type                                                     | anti-slop (no-object-parameters, no-unsafe-dictionary-type) | shipped 0.8.0                                                        |
+| no-reflect                                                         | anti-slop (no-reflect-apply, no-reflect-get)                | shipped 0.8.0                                                        |
+| no-runtime-typeof                                                  | anti-slop                                                   | shipped 0.8.0                                                        |
+| no-unknown-parameters, no-unknown-returns, no-unknown-type-aliases | anti-slop                                                   | covered: sth/unknown-at-edge                                         |
+| no-widen-then-assert                                               | anti-slop                                                   | covered: sth/no-casts and sth/unknown-at-edge                        |
+| no-shape-in-symbol-names                                           | anti-slop                                                   | rejected: Shane allows "shape" in names                              |
+| no-conditional-empty-object-spread                                 | anti-slop                                                   | rejected: one-line conditional spreads are allowed by CLAUDE.md      |
+| require-safety-comment-for-type-assertion                          | anti-slop                                                   | rejected: no comments; sth/no-casts bans the cast instead            |
+| file-size, model-size                                              | house:sth-retro                                             | planned                                                              |
+| no-test-code-in-production                                         | house (2 repos)                                             | planned                                                              |
 
 ## Effect
 

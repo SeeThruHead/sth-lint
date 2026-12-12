@@ -1,3 +1,4 @@
+import { Predicate } from "effect"
 import { RuleTester } from "oxlint/plugins-dev"
 import { describe, expect, it } from "vitest"
 import { cases, type Case, type RuleOptions } from "../src/cases.ts"
@@ -10,7 +11,7 @@ const explained = (name: string): RegExp =>
   new RegExp(`^Found .+ Why: \\S.+ Fix: .+ Docs: @sth/lint/docs/rules/${name}\\.md$`)
 
 const jsonValue = (value: ReadonlyArray<string> | number): Array<string> | number =>
-  typeof value === "number" ? value : [...value]
+  Predicate.isNumber(value) ? value : [...value]
 
 const jsonOptions = (options: RuleOptions): Record<string, Array<string> | number> =>
   Object.fromEntries(Object.entries(options).map(([name, value]) => [name, jsonValue(value)]))

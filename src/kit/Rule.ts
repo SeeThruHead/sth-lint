@@ -85,7 +85,7 @@ export const defineRuleWithOptions = <Options>(spec: Spec<Options>): Rule => {
   }
 }
 
-export const defineRule = (spec: Omit<Spec<{}>, "options">): Rule =>
+export const defineRule = (spec: Omit<Spec<typeof NoOptions.Type>, "options">): Rule =>
   defineRuleWithOptions({ ...spec, options: NoOptions })
 
 type Adoption = {

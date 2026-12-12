@@ -1,16 +1,5 @@
-import { ancestors, field, isFunction, memberParts, textAt, typeOf, type Node } from "../kit/Ast.ts"
+import { insideDefinition, textAt } from "../kit/Ast.ts"
 import { defineRule } from "../kit/Rule.ts"
-
-const definitionModules: ReadonlyArray<string> = ["Schema", "Predicate"]
-
-const isTypeGuard = (node: Node): boolean =>
-  isFunction(node) && typeOf(field(field(node, "returnType"), "typeAnnotation")) === "TSTypePredicate"
-
-const isDefinitionCall = (node: Node): boolean =>
-  node.type === "CallExpression" && definitionModules.includes(memberParts(field(node, "callee")).object)
-
-const insideDefinition = (node: Node): boolean =>
-  ancestors(node).some((outer) => isTypeGuard(outer) || isDefinitionCall(outer))
 
 export const noInGuard = defineRule({
   name: "no-in-guard",

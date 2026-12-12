@@ -77,6 +77,9 @@ export const functionTypes: ReadonlyArray<string> = [
 
 export const isFunction = (node: unknown): boolean => functionTypes.includes(typeOf(node))
 
+export const isTypeGuard = (node: unknown): boolean =>
+  isFunction(node) && typeOf(field(field(node, "returnType"), "typeAnnotation")) === "TSTypePredicate"
+
 export const ancestors = (node: Node): ReadonlyArray<Node> => {
   const parent = node.parent
 
@@ -84,6 +87,14 @@ export const ancestors = (node: Node): ReadonlyArray<Node> => {
 
   return [parent, ...ancestors(parent)]
 }
+
+const definitionModules: ReadonlyArray<string> = ["Schema", "Predicate"]
+
+const isDefinitionCall = (node: Node): boolean =>
+  node.type === "CallExpression" && definitionModules.includes(memberParts(field(node, "callee")).object)
+
+export const insideDefinition = (node: Node): boolean =>
+  ancestors(node).some((outer) => isTypeGuard(outer) || isDefinitionCall(outer))
 
 export const firstArgument = (node: unknown): Node | undefined => nodesAt(node, "arguments")[0]
 

@@ -8,6 +8,13 @@ export const caseBlock = (testCase: Case): string => {
   return ["```ts", `${where}${options}${testCase.code}`, "```"].join("\n")
 }
 
+export type CaseBlocks = { readonly examples: ReadonlyArray<string>; readonly others: ReadonlyArray<string> }
+
+export const caseBlocks = (testCases: ReadonlyArray<Case>): CaseBlocks => ({
+  examples: testCases.flatMap((testCase) => (testCase.example ? [caseBlock(testCase)] : [])),
+  others: testCases.flatMap((testCase) => (testCase.example ? [] : [caseBlock(testCase)]))
+})
+
 export const capitalised = (text: string): string => `${text.charAt(0).toUpperCase()}${text.slice(1)}`
 
 export const section = (title: string, body: ReadonlyArray<string>): ReadonlyArray<string> =>

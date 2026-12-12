@@ -7,10 +7,8 @@ export type Page = { readonly path: string; readonly text: string }
 
 const rulePage = (rule: Rule): Page => {
   const ruleCases = cases[rule.name] ?? { valid: [], invalid: [] }
-  const flagged = ruleCases.invalid.filter((testCase) => testCase.example).map(Markdown.caseBlock)
-  const passes = ruleCases.valid.filter((testCase) => testCase.example).map(Markdown.caseBlock)
-  const moreFlagged = ruleCases.invalid.filter((testCase) => !testCase.example).map(Markdown.caseBlock)
-  const morePasses = ruleCases.valid.filter((testCase) => !testCase.example).map(Markdown.caseBlock)
+  const { examples: flagged, others: moreFlagged } = Markdown.caseBlocks(ruleCases.invalid)
+  const { examples: passes, others: morePasses } = Markdown.caseBlocks(ruleCases.valid)
   const options = (rule.docs.options ?? []).map((option) => `- \`${option.name}\`: ${option.description}`)
 
   return {

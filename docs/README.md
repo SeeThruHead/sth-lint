@@ -13,7 +13,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-nested-if](rules/no-nested-if.md) | No if inside another if in the same function (else-if chains are no-else-if-chain's job). |
 | [sth/no-multiline-logical](rules/no-multiline-logical.md) | No && or || chain that spans several lines (?? is fine). |
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |
-| [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback spreads its accumulator into a new object or array. |
+| [sth/no-accumulator-spread](rules/no-accumulator-spread.md) | No `reduce` whose callback copies its accumulator into a new object or array (spread, `Object.assign`, `concat` and the like). |
 | [sth/no-in-guard](rules/no-in-guard.md) | No `in` operator as a type guard (`"port" in address`), outside a Schema or Predicate definition. |
 | [sth/no-wrapper-lambda](rules/no-wrapper-lambda.md) | A lambda that only forwards its parameters to a named function, passed as an argument (`(user) => toView(user)`), is written as the function itself (`toView`). |
 | [sth/no-loose-helpers](rules/no-loose-helpers.md) | A file that defines a `Context.Service` holds just the service: no non-exported top-level functions. Any other file keeps at most a few. |
@@ -24,6 +24,11 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-mixed-logical-ternary](rules/no-mixed-logical-ternary.md) | No `&&`/`||`/`??` inside a ternary, and no `&&` mixed with `||` or `??` in one expression. |
 | [sth/max-positional-params](rules/max-positional-params.md) | At most two positional parameters, and never two of the same type; past that a function takes one named object. |
 | [sth/no-vague-names](rules/no-vague-names.md) | No names that say a value's role instead of what it means (`data`, `result`, `local`, `here`, `common`). |
+| [sth/no-array-filter-map](rules/no-array-filter-map.md) | No `.filter(...).map(...)` or `.map(...).filter(...)` chain on an array. |
+| [sth/no-reflect](rules/no-reflect.md) | No `Reflect.get`, `Reflect.apply` or any other `Reflect` call. |
+| [sth/no-runtime-typeof](rules/no-runtime-typeof.md) | No `typeof value === ...` checks, outside a type guard or a Schema/Predicate definition. |
+| [sth/no-object-type](rules/no-object-type.md) | No `object` or `{}` as a type, including as a `Record` value (`Record<string, object>`). |
+| [sth/no-module-mocking](rules/no-module-mocking.md) | No module mocking in tests (`vi.mock`, `jest.mock`, `mock.module`). |
 
 ## Effect
 

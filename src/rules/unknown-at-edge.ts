@@ -1,13 +1,10 @@
 import { Schema } from "effect"
-import { ancestors, field, isFunction, keyName, type Node } from "../kit/Ast.ts"
+import { ancestors, field, isFunction, isTypeGuard, keyName, type Node } from "../kit/Ast.ts"
 import { Globs } from "../kit/Options.ts"
 import { matchesAny } from "../kit/Paths.ts"
 import { defineRuleWithOptions } from "../kit/Rule.ts"
 
 const exemptContainers: ReadonlyArray<string> = ["CatchClause", "TSTypeParameter", "TSSatisfiesExpression"]
-
-const isTypeGuard = (node: Node): boolean =>
-  isFunction(node) && field(field(field(node, "returnType"), "typeAnnotation"), "type") === "TSTypePredicate"
 
 const isCatchCallback = (node: Node): boolean => isFunction(node) && keyName(field(node.parent, "key")) === "catch"
 

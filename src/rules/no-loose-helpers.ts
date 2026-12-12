@@ -19,9 +19,9 @@ const looseFunctionName = (statement: Node): ReadonlyArray<string> => {
 
   if (typeOf(statement) !== "VariableDeclaration") return []
 
-  return nodesAt(statement, "declarations")
-    .filter((declarator) => isFunctionValue(nodeAt(declarator, "init")))
-    .map((declarator) => textAt(nodeAt(declarator, "id"), "name"))
+  return nodesAt(statement, "declarations").flatMap((declarator) =>
+    isFunctionValue(nodeAt(declarator, "init")) ? [textAt(nodeAt(declarator, "id"), "name")] : []
+  )
 }
 
 const looseFunctions = (program: Node): ReadonlyArray<{ readonly node: Node; readonly name: string }> =>

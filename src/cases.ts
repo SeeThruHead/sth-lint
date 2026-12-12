@@ -110,7 +110,9 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const last = items.reduce((acc, item) => { use(acc) }, 0)" },
       { code: "const merged = items.reduce(merge, {})" },
       { code: "const merged = items.reduce(({ a }, item) => ({ a, item }), {})" },
-      { code: "const merged = items.reduce((acc, item) => acc.concat(item), [])" },
+      { code: "const merged = items.reduce((acc, item) => other.concat(item), [])" },
+      { code: "const merged = items.reduce((acc, item) => Object.assign({}, other, item), {})" },
+      { code: "const merged = items.reduce((acc, item) => acc.at(0), [])" },
       { code: "const merged = items.reduce()" },
       { code: "const keys = items.map((acc) => ({ ...acc }))" }
     ],
@@ -120,7 +122,10 @@ export const cases: Readonly<Record<string, Cases>> = {
         errors: 1,
         example: true
       },
-      { code: "const all = lists.reduce((acc, list) => { return [...acc, ...list] }, [])", errors: 1 }
+      { code: "const all = lists.reduce((acc, list) => { return [...acc, ...list] }, [])", errors: 1 },
+      { code: "const all = items.reduce((acc, item) => acc.concat([item]), [])", errors: 1 },
+      { code: "const byId = items.reduce((acc, item) => Object.assign({}, acc, { [item.id]: item }), {})", errors: 1 },
+      { code: "const sorted = items.reduceRight((acc, item) => acc.toSorted(), [])", errors: 1 }
     ]
   },
   deterministic: {
@@ -503,6 +508,83 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const save = (data) => store(data)", errors: 1 },
       { code: "function local(here = 1) { return here }", errors: 2 },
       { code: "const stuff = 1", options: { names: ["stuff"] }, errors: 1 }
+    ]
+  },
+  "no-array-filter-map": {
+    valid: [
+      {
+        code: "const names = Array.filterMap(users, (user) => (user.active ? Option.some(user.name) : Option.none()))",
+        example: true
+      },
+      { code: "const names = users.flatMap((user) => (user.active ? [user.name] : []))" },
+      { code: "const names = users.values().filter(isActive).map(toName).toArray()" },
+      { code: "const names = Iterator.from(users).map(toName).filter(Boolean).toArray()" },
+      { code: "const names = users.filter(isActive).filter(isAdult)" },
+      { code: "const names = users.map(toName)" }
+    ],
+    invalid: [
+      { code: "const names = users.filter((user) => user.active).map((user) => user.name)", errors: 1, example: true },
+      { code: "const names = users.map(toName).filter(Boolean)", errors: 1 },
+      { code: "const names = load().filter(isActive).map(toName)", errors: 1 }
+    ]
+  },
+  "no-reflect": {
+    valid: [
+      { code: "const name = user.name\nconst saved = save(user)", example: true },
+      { code: "const keys = Object.keys(user)" }
+    ],
+    invalid: [
+      { code: "const name = Reflect.get(user, key)", errors: 1, example: true },
+      { code: "const saved = Reflect.apply(save, undefined, [user])", errors: 1 },
+      { code: "Reflect.set(user, 'name', 'Ada')", errors: 1 }
+    ]
+  },
+  "no-runtime-typeof": {
+    valid: [
+      { code: "const id = Schema.decodeUnknownSync(UserId)(raw)", example: true },
+      { code: "const isUser = (u: unknown): u is User => typeof u === 'object' && u !== null" },
+      { code: "const Port = Schema.declare((u) => typeof u === 'number')" },
+      { code: "const hasWindow = typeof window !== 'undefined'" },
+      { code: "const missing = 'undefined' === typeof document" },
+      { code: "type Config = typeof config" },
+      { code: "const off = !ready" }
+    ],
+    invalid: [
+      { code: "const label = typeof id === 'string' ? id : String(id)", errors: 1, example: true },
+      { code: "const kind = typeof value", errors: 1 },
+      { code: "const big = typeof n > 'm'", errors: 1 }
+    ]
+  },
+  "no-object-type": {
+    valid: [
+      { code: "const User = Schema.Struct({ name: Schema.String })\ntype User = typeof User.Type", example: true },
+      { code: "const keys = <T extends object>(value: T) => Object.keys(value)" },
+      { code: "const pick = <T extends {}>(value: T) => value" },
+      { code: "type Size = 'sm' | 'lg' | (string & {})" },
+      { code: "type Point = { readonly x: number }" }
+    ],
+    invalid: [
+      { code: "const save = (user: object) => store(user)", errors: 1, example: true },
+      { code: "type Settings = Record<string, {}>", errors: 1 },
+      { code: "type Lookup = { [key: string]: object }", errors: 1 },
+      { code: "const empty: {} = load()", errors: 1 }
+    ]
+  },
+  "no-module-mocking": {
+    valid: [
+      {
+        code: "it.effect('saves', () => save(user).pipe(Effect.provide(Users.layerTest)))",
+        filename: "/repo/src/users.test.ts",
+        example: true
+      },
+      { code: "const fn = vi.fn()", filename: "/repo/src/users.test.ts" },
+      { code: "const spy = mock(() => 1)", filename: "/repo/src/users.test.ts" }
+    ],
+    invalid: [
+      { code: "vi.mock('./users')", filename: "/repo/src/users.test.ts", errors: 1, example: true },
+      { code: "jest.mock('./users')", filename: "/repo/src/users.test.ts", errors: 1 },
+      { code: "mock.module('./users', () => ({ load }))", filename: "/repo/src/users.test.ts", errors: 1 },
+      { code: "vi.doMock('./users')", filename: "/repo/src/users.test.ts", errors: 1 }
     ]
   },
   "no-in-guard": {

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0
+
+Five new rules in the preset, written natively from dmmulroy/anti-slop's rules (MIT). Expect findings on upgrade, many of them from `no-runtime-typeof` and `no-array-filter-map`.
+
+- `no-array-filter-map`: no `.filter(...).map(...)` or `.map(...).filter(...)` on an array; use `Array.filterMap` or `flatMap`. Lazy iterator chains (`.values()`, `Iterator.from`) are skipped.
+- `no-reflect`: no `Reflect.*` calls.
+- `no-runtime-typeof`: no `typeof` checks outside a type guard or a Schema/Predicate call; `typeof x === "undefined"` probes are allowed.
+- `no-object-type`: no `object` or `{}` type, including as a `Record` or index-signature value; generic constraints and `string & {}` are allowed.
+- `no-module-mocking`: no `vi.mock`, `vi.doMock`, `jest.mock`, `mock.module` and the like.
+
+Changed: `no-accumulator-spread` also catches a reduce that copies its accumulator with `Object.assign`, `concat`, `slice`, `toSorted`, `toReversed`, `toSpliced` or `with` (anti-slop's no-reduce-accumulator-copy).
+
+Kit: `isTypeGuard` and `insideDefinition` (inside a type guard or a `Schema`/`Predicate` call) in `Ast`.
+
+Covered already, so not added: anti-slop's no-chained-type-assertions and no-widen-then-assert (`no-casts`), no-unknown-parameters, no-unknown-returns and no-unknown-type-aliases (`unknown-at-edge`).
+
 ## 0.7.0
 
 Six new rules in the preset, from Shane's CLAUDE.md rules. Expect findings on upgrade.
