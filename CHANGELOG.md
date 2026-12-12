@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- `no-object-type` no longer reports `{}` as a fieldless variant in an object type passed as a type argument (`Data.TaggedEnum<{ Pending: {}; Succeeded: { value: number } }>`). `Record<string, {}>` and `{}` fields elsewhere are still reported.
+- `no-object-type` takes an `edges` option: globs of files that read untyped data (AST walkers, decoders), where `object` is allowed.
+
 ## 0.8.0
 
 Five new rules in the preset, written natively from dmmulroy/anti-slop's rules (MIT). Expect findings on upgrade, many of them from `no-runtime-typeof` and `no-array-filter-map`.

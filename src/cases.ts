@@ -561,13 +561,31 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const keys = <T extends object>(value: T) => Object.keys(value)" },
       { code: "const pick = <T extends {}>(value: T) => value" },
       { code: "type Size = 'sm' | 'lg' | (string & {})" },
-      { code: "type Point = { readonly x: number }" }
+      { code: "type Point = { readonly x: number }" },
+      { code: "type Outcome = Data.TaggedEnum<{ Pending: {}; Succeeded: { readonly value: number } }>" },
+      { code: "type Props = Record<string, never>" },
+      { code: "const keyOf = <T extends Record<string, object>>(value: T) => value" },
+      {
+        code: "const field = (node: object | undefined, key: string) => node",
+        filename: "/repo/tooling/lint/kit/Ast.ts",
+        options: { edges: ["tooling/lint/kit/**"] }
+      }
     ],
     invalid: [
       { code: "const save = (user: object) => store(user)", errors: 1, example: true },
       { code: "type Settings = Record<string, {}>", errors: 1 },
       { code: "type Lookup = { [key: string]: object }", errors: 1 },
-      { code: "const empty: {} = load()", errors: 1 }
+      { code: "const empty: {} = load()", errors: 1 },
+      { code: "type Props = {}", errors: 1 },
+      { code: "type Wrapper = { readonly inner: {} }", errors: 1 },
+      { code: "interface Wrapper { readonly inner: {} }", errors: 1 },
+      { code: "type Settings = Record<string, { readonly theme: {} }>", errors: 1 },
+      {
+        code: "const field = (node: object | undefined, key: string) => node",
+        filename: "/repo/src/users.ts",
+        options: { edges: ["tooling/lint/kit/**"] },
+        errors: 1
+      }
     ]
   },
   "no-module-mocking": {
