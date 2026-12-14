@@ -3,5 +3,5 @@
   "semi": false,
   "trailingComma": "none",
   "printWidth": 120,
-  "ignorePatterns": ["docs/**", "dist/**", "coverage/**", "src/vendor/**"]
+  "ignorePatterns": ["docs/**", "dist/**", "coverage/**", "src/vendor/**", ".gitleaks.toml"]
 }
