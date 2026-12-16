@@ -9,7 +9,7 @@ Every message reads `Found ... Why: ... Fix: ... Docs: ...`. This folder is gene
 | [sth/no-loops](rules/no-loops.md) | No for, for...in, for...of, while or do...while loops. |
 | [sth/no-let](rules/no-let.md) | Declare with const; no let or var. |
 | [sth/no-mutation](rules/no-mutation.md) | No in-place changes: no mutating array methods, property assignment, ++/--, delete or Object.assign onto an existing object. |
-| [sth/no-comments](rules/no-comments.md) | No code comments (tool directives such as oxlint-disable and @ts-expect-error are allowed). |
+| [sth/no-comments](rules/no-comments.md) | No code comments, except a single upstream issue URL as the first line of a function named for the workaround (tool directives such as oxlint-disable and @ts-expect-error are allowed). |
 | [sth/no-nested-if](rules/no-nested-if.md) | No if inside another if in the same function (else-if chains are no-else-if-chain's job). |
 | [sth/no-multiline-logical](rules/no-multiline-logical.md) | No && or || chain that spans several lines (?? is fine). |
 | [sth/no-casts](rules/no-casts.md) | No `as` casts or `<T>` assertions (`as const` is fine). |

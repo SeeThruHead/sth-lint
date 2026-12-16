@@ -6,12 +6,15 @@ export type { Context, Visitor }
 
 export type OptionDoc = { readonly name: string; readonly description: string }
 
+export type Example = { readonly title: string; readonly flagged: string; readonly instead: string }
+
 export type Docs = {
   readonly summary: string
   readonly why: string
   readonly fix: string
   readonly origin: string
   readonly options?: ReadonlyArray<OptionDoc>
+  readonly examples?: ReadonlyArray<Example>
 }
 
 export type Reporter = (node: Node, found: string) => void

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- `no-comments` allows one kind of comment: a line that is only an upstream issue URL (`/issues/N`, `/pull/N`, `/-/issues/N`, `show_bug.cgi?id=N`), as the first thing in the body of a named function, the function being named for the workaround (`bypassEffect345StreamBug`). An issue URL anywhere else is reported with its own message.
+- `no-comments` names every alternative in its message (named constant, named predicate, named steps, branded type, tagged union, a test, the commit message), and its docs page has a before and after for each.
+- Kit: a rule's `docs` take optional `examples` (`{ title, flagged, instead }`), rendered as an Examples section on its docs page.
+
 ## 0.8.2
 
 - `no-comments` explains more in its message: a comment goes stale, needing one means the code isn't self-documenting, and the fix is a better constant name, a named function for hard logic, or named operations in place of intermediate variables.

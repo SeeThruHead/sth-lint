@@ -22,6 +22,7 @@ const rulePage = (rule: Rule): Page => {
       ...Markdown.section("Fix", [Markdown.capitalised(rule.docs.fix)]),
       ...Markdown.section("Flagged", flagged),
       ...Markdown.section("Instead", passes),
+      ...Markdown.section("Examples", (rule.docs.examples ?? []).flatMap(Markdown.exampleBlocks)),
       ...Markdown.section("Options", options),
       ...Markdown.section("More flagged cases", moreFlagged),
       ...Markdown.section("More cases that pass", morePasses),

@@ -66,11 +66,42 @@ export const cases: Readonly<Record<string, Cases>> = {
       { code: "const retryAfterRateLimit = 3", example: true },
       { code: "// oxlint-disable-next-line no-console\nconsole.log(1)" },
       { code: "// @ts-expect-error the test passes a wrong type on purpose\nf(1)" },
-      { code: '/// <reference types="vite/client" />\nconst a = 1' }
+      { code: '/// <reference types="vite/client" />\nconst a = 1' },
+      {
+        code: "const bypassEffect345StreamBug = (text) => {\n  // https://github.com/Effect-TS/effect/issues/345\n  return text.pipe(Stream.splitLines)\n}",
+        example: true
+      },
+      { code: "function bypassNode5Bug() {\n  // https://github.com/nodejs/node/issues/5\n  return 1\n}" },
+      {
+        code: "class Reader {\n  bypassBug() {\n    // https://gitlab.com/group/lib/-/issues/12\n    return 1\n  }\n}"
+      },
+      { code: "const bypassBun9Bug = () => {\n  // https://github.com/oven-sh/bun/pull/9\n  return 1\n}" },
+      { code: "const fixes = { bypassBug() {\n  // https://bugzilla.mozilla.org/show_bug.cgi?id=77\n  return 1\n} }" }
     ],
     invalid: [
       { code: "// retry three times because the API rate-limits\nconst retries = 3", errors: 1, example: true },
-      { code: "/** The user's id. */\nconst id = 1", errors: 1 }
+      { code: "/** The user's id. */\nconst id = 1", errors: 1 },
+      {
+        code: "// https://github.com/Effect-TS/effect/issues/345\nconst lines = text.pipe(Stream.splitLines)",
+        errors: 1
+      },
+      { code: "const f = () => {\n  // https://example.com/blog/why-we-did-this\n  return 1\n}", errors: 1 },
+      {
+        code: "const f = () => {\n  // https://github.com/Effect-TS/effect/issues/345 drops the last line\n  return 1\n}",
+        errors: 1
+      },
+      { code: "const f = () => {\n  /* https://github.com/Effect-TS/effect/issues/345 */\n  return 1\n}", errors: 1 },
+      {
+        code: "const f = () => {\n  step()\n  // https://github.com/Effect-TS/effect/issues/345\n  return 1\n}",
+        errors: 1
+      },
+      { code: "run(() => {\n  // https://github.com/Effect-TS/effect/issues/345\n  return 1\n})", errors: 1 },
+      {
+        code: "const f = () => {\n  // https://github.com/Effect-TS/effect/issues/345\n  // https://github.com/Effect-TS/effect/issues/346\n  return 1\n}",
+        errors: 1
+      },
+      { code: "if (ready) {\n  // https://github.com/Effect-TS/effect/issues/345\n  go()\n}", errors: 1 },
+      { code: "const fixes = {\n  // https://github.com/Effect-TS/effect/issues/345\n  lines: 1\n}", errors: 1 }
     ]
   },
   "no-nested-if": {
